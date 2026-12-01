@@ -36,6 +36,8 @@ export type RouteSession = {
   lastPrompt: string;
   tools: Record<string, RouteTool>;
   permission: RoutePermission | null;
+  /** an approval the agent stopped waiting for */
+  expired: RoutePermission | null;
   error: string | null;
 };
 
@@ -48,6 +50,7 @@ export function emptySession(route: Route): RouteSession {
     lastPrompt: "",
     tools: {},
     permission: null,
+    expired: null,
     error: null,
   };
 }
@@ -68,9 +71,19 @@ export function reduce(s: RouteSession, e: any): RouteSession {
             ]),
           )
         : s.tools;
-    return { ...s, status, tools, error: null };
+    // a turn that ends with an approval still open means the agent gave up
+    // waiting: drop the buttons (answering now does nothing) and say so
+    const ended = status === "ready" || status === "closed";
+    const permission = ended ? null : s.permission;
+    const expired =
+      ended && s.permission
+        ? s.permission
+        : status === "working"
+          ? null
+          : s.expired;
+    return { ...s, status, tools, permission, expired, error: null };
   }
-  if (e.kind === "closed") return { ...s, status: "closed" };
+  if (e.kind === "closed") return { ...s, status: "closed", permission: null };
   if (e.kind === "permission") {
     const p = e.params ?? {};
     const tc = p.toolCall ?? {};
