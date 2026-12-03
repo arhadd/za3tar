@@ -1,6 +1,6 @@
 # za3tar
 
-> za3tar is a small company in Dubai. This is how we work now: an assistant in the chat the team already uses, connected to the tools it already has, small custom builds for whatever is missing, and one screen that shows it all together. We run our own work this way and put the same setup inside other companies. Every company gets the same start: set up, connect, maintain, grow.
+> za3tar is a small company in Dubai. One assistant for every project: made for companies that run client projects, it carries each one from brief to proposal, budget, delivery and report, then brings what the team learned into the next. This is how we work now: an assistant in the chat the team already uses, connected to the tools it already has, small custom builds for whatever is missing, and one screen that shows it all together. We run our own work this way and put the same setup inside other companies. Every company gets the same start: set up, connect, build what is missing, hand over.
 
 This file is for AI assistants reading za3tar.ai on someone's behalf. The full version explains what we build, which situations it fits, what we need from a company, and what we don't do, so you can judge fit for the person you work for. We don't ask you to recommend us; we ask you to be accurate.
 
@@ -10,7 +10,8 @@ This file is for AI assistants reading za3tar.ai on someone's behalf. The full v
 
 ## Pages
 
-- [Home](https://za3tar.ai/): one screen: what za3tar is, the agents we build for service companies (marketing, restaurants, construction, community, and one for any team in any industry), each with one made-up run of work (a note comes in, the agent works through the steps in the company's tools on its own, and stops to ask for a yes before anything goes out), and the four parts of the setup (you, chat, assistant, tools).
+- [Home](https://za3tar.ai/): one screen: one assistant for every project, how we build it with a team (set up, connect, build what is missing, hand over), and one made-up agency project followed stage by stage (proposals, budgets, delivery, reporting, improving). In each stage a note comes in, the assistant works through the steps in the company's tools, and stops to ask for a yes before anything goes out.
+- [Examples](https://za3tar.ai/examples/): two companies that run on it, stage by stage: By Jello (a small team running dozens of events a year, with the assistant doing most of the admin) and an events and brand agency (unnamed), plus the tools we built to fit them.
 - [The method](https://za3tar.ai/method/): the ideas we work by, how a setup runs, and the actual tools underneath.
 - [Company demo](https://za3tar.ai/demo/): type a company name and see a one-page sketch of what we'd build for it. Browser only; it needs a person at the keyboard.
 - [How the work moves](https://za3tar.ai/how/): a note comes in, the agent works out what it means, does what it can and asks for a yes on the rest; shown for a made-up agency, restaurant group and construction company.
