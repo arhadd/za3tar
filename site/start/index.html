@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Should we work together? · za3tar</title>
+<meta name="description" content="Six quick questions about how your team uses AI today. You get a straight answer: yes, maybe, or not yet.">
+<meta property="og:title" content="Should we work together? · za3tar">
+<meta property="og:description" content="Six quick questions. A straight answer: yes, maybe, or not yet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://za3tar.ai/start/">
+<meta property="og:image" content="https://za3tar.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://za3tar.ai/start/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F2EEE2">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1710;--paper:#F2EEE2;--card:#FAF8F1;--thyme:#C6DE3E;--olive:#6F7F5A;--ink-66:rgba(11,23,16,.66);--ink-18:rgba(11,23,16,.18);--ink-08:rgba(11,23,16,.08);
+  --sans:"Archivo",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,2.6vw,32px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.label{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+
+/* the same shape as the app's own first-run setup: a bar, one question, the steps along the bottom */
+.page{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--pad)}
+.bar{display:flex;align-items:center;gap:22px;height:clamp(44px,7.5vh,60px)}
+.bar .out{margin-left:auto;font-size:13px;color:var(--olive)}
+.bar .out:hover{color:var(--ink)}
+main{width:100%;max-width:672px;margin:0 auto;padding:clamp(0px,1.6vh,28px) 0 clamp(10px,2.6vh,28px)}
+/* za3tar asks: it blinks, looks down at the answers, nods when you pick one, and its leaf turns green on a yes */
+.zed{display:flex;align-items:center;gap:clamp(12px,1.6vw,20px);margin-bottom:clamp(8px,1.8vh,18px);font-weight:700;font-stretch:78%;font-size:clamp(40px,min(6vw,9.5vh),76px);letter-spacing:-.015em;line-height:1}
+.zed svg{width:clamp(66px,12vh,114px);flex:none}
+.zed svg{display:block;height:auto;overflow:visible;transform-origin:50% 90%}
+.zed .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.zed .pupil{transition:transform .35s cubic-bezier(.3,0,.2,1)}
+.zed.q .pupil{transform:translate(1.5px,3.5px)}
+.zed rect,.zed .leaf{stroke:#0B1710;stroke-width:.8}
+.zed .leaf{transition:fill .5s}
+.zed[data-v="yes"] .leaf{fill:var(--thyme);stroke:none}
+.zed[data-v="maybe"] .leaf{fill:var(--olive);stroke:none}
+.zed.nod svg{animation:nod .5s cubic-bezier(.3,0,.2,1)}
+.zed[data-v="yes"].nod svg{animation:hop .6s cubic-bezier(.3,0,.2,1)}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+@keyframes nod{0%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-9px) rotate(-4deg)}70%{transform:translateY(0) rotate(2deg)}100%{transform:none}}
+.step{display:none}
+.step.on{display:block;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{margin-top:8px;font-size:clamp(26px,min(3.6vw,5.6vh),40px);font-weight:800;font-stretch:90%;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1:focus{outline:none}
+.hint{margin-top:clamp(6px,1.2vh,12px);font-size:clamp(15px,min(1.4vw,2.4vh),17.5px);line-height:1.4;color:var(--olive);max-width:54ch;text-wrap:pretty}
+/* answers are real radios, drawn as rows; a tap is the whole answer */
+.opts{border:0;padding:0;margin-top:clamp(12px,2.4vh,24px);display:grid;gap:clamp(6px,1.2vh,10px)}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;gap:12px;min-height:clamp(46px,7.4vh,56px);padding:8px 16px;border:1.5px solid var(--ink-18);border-radius:14px;background:var(--card);font-size:clamp(15px,min(1.3vw,2.3vh),16.5px);font-weight:600;line-height:1.3;transition:background .15s,border-color .15s,color .15s}
+.opts span::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink-18);transition:border-color .15s,background .15s,box-shadow .15s}
+.opts label:hover span{border-color:var(--ink)}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opts input:checked+span::before{border-color:var(--thyme);background:var(--thyme);box-shadow:inset 0 0 0 3px var(--ink)}
+.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+/* the answer */
+.score{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(10px,1.8vh,16px);font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--thyme)}
+.score.low{background:none;border:1.5px solid var(--ink-18);color:var(--ink-66)}
+.gaps{margin-top:clamp(10px,2vh,18px);background:var(--card);border:1px solid var(--ink-18);border-radius:14px;padding:12px 16px}
+.gaps ul{list-style:none;padding:0;margin-top:6px;display:grid;gap:6px;font-size:clamp(14.5px,min(1.25vw,2.2vh),16px);line-height:1.35}
+.gaps li{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:baseline}
+.gaps li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink);transform:translateY(-2px)}
+.fields{margin-top:clamp(12px,2.4vh,24px);display:grid;gap:10px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+.field label i{font-style:normal;font-weight:400;color:var(--ink-66)}
+input[type=text]{width:100%;background:var(--card);border:1px solid var(--ink-18);border-radius:12px;padding:11px 14px;font-size:16px;line-height:1.4;transition:border-color .15s}
+input[type=text]:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--ink-08)}
+input::placeholder{color:rgba(11,23,16,.4)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fine{margin-top:10px;font-size:13.5px;color:var(--ink-66);max-width:60ch}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:clamp(12px,2.4vh,24px)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);font-size:16px;font-weight:600;padding:12px 20px;border-radius:12px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.back{background:none;color:var(--ink);border-color:var(--ink-18)}
+.btn[hidden]{display:none}
+.err{flex-basis:100%;min-height:1.3em;font-size:14px;font-weight:600;color:#8A3B12}
+.prog{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;padding:0 0 clamp(14px,3vh,26px)}
+.prog i{height:4px;border-radius:2px;background:var(--ink-18);transition:background .3s}
+.prog i.on{background:var(--ink)}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.zed .eye,.zed.nod svg,.zed[data-v="yes"].nod svg{animation:none}.zed .pupil,.zed .leaf{transition:none}.step.on{animation:none}.btn,.opts span,.opts span::before,.prog i{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar"><span class="label">Should we work together?</span><a class="out" href="/">back to the site</a></header>
+
+<main>
+<a class="zed q" id="zed" href="/" aria-label="za3tar, back to the site"><svg viewBox="56 14 134 134" aria-hidden="true"><defs><clipPath id="zt"><path d="M0 0H190V14C147.2 88 102 128 56 148L0 200Z"/></clipPath><clipPath id="zb"><path d="M56 148C150 140 195.4 96 190 14H200V200H56Z"/></clipPath></defs>
+  <rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/>
+  <rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/>
+  <path class="leaf" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/>
+  <g class="eye"><circle cx="126" cy="36" r="12" fill="#F2EEE2"/><circle class="pupil" cx="126" cy="36" r="5.5" fill="#0B1710"/></g>
+</svg><span>za3tar</span></a>
+<form id="fit" novalidate>
+  <section class="step on" data-step="0" aria-labelledby="q0">
+    <span class="label">1 of 6 · takes a minute</span>
+    <h1 id="q0" tabindex="-1">Does your team use AI at work?</h1>
+    <p class="hint">Claude, ChatGPT, Gemini, anything like that.</p>
+    <fieldset class="opts" aria-labelledby="q0"><label><input type="radio" name="use" value="0"><span>Not really</span></label><label><input type="radio" name="use" value="1"><span>A few of us do</span></label><label><input type="radio" name="use" value="2"><span>Most of us, every day</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="1" aria-labelledby="q1">
+    <span class="label">2 of 6</span>
+    <h1 id="q1" tabindex="-1">Who pays for it?</h1>
+    <fieldset class="opts" aria-labelledby="q1"><label><input type="radio" name="pays" value="0"><span>Nobody. We use the free ones</span></label><label><input type="radio" name="pays" value="1"><span>People pay for their own</span></label><label><input type="radio" name="pays" value="2"><span>The company pays</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="2" aria-labelledby="q2">
+    <span class="label">3 of 6</span>
+    <h1 id="q2" tabindex="-1">Is the person in charge on board?</h1>
+    <p class="hint">Whoever runs the company or the team. That might be you.</p>
+    <fieldset class="opts" aria-labelledby="q2"><label><input type="radio" name="lead" value="0"><span>Not yet</span></label><label><input type="radio" name="lead" value="1"><span>Curious, not committed</span></label><label><input type="radio" name="lead" value="2"><span>Yes, fully</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="3" aria-labelledby="q3">
+    <span class="label">4 of 6</span>
+    <h1 id="q3" tabindex="-1">Do you know what you would do with it?</h1>
+    <p class="hint">For example, “send the Monday report every week”.</p>
+    <fieldset class="opts" aria-labelledby="q3"><label><input type="radio" name="work" value="0"><span>Not yet</span></label><label><input type="radio" name="work" value="1"><span>Roughly</span></label><label><input type="radio" name="work" value="2"><span>Yes, I have a list</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="4" aria-labelledby="q4">
+    <span class="label">5 of 6</span>
+    <h1 id="q4" tabindex="-1">Where is that work now?</h1>
+    <p class="hint">The assistant works inside your tools.</p>
+    <fieldset class="opts" aria-labelledby="q4"><label><input type="radio" name="tools" value="0"><span>In people’s heads</span></label><label><input type="radio" name="tools" value="1"><span>All over the place</span></label><label><input type="radio" name="tools" value="2"><span>In tools, like sheets, email or a CRM</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="5" aria-labelledby="q5">
+    <span class="label">6 of 6</span>
+    <h1 id="q5" tabindex="-1">Can someone on your team own this?</h1>
+    <p class="hint">It takes a bit of your team’s time in the first month.</p>
+    <fieldset class="opts" aria-labelledby="q5"><label><input type="radio" name="time" value="0"><span>No one has time</span></label><label><input type="radio" name="time" value="1"><span>Someone, now and then</span></label><label><input type="radio" name="time" value="2"><span>Yes, a few hours a week</span></label></fieldset>
+  </section>
+
+  <section class="step" data-step="6" aria-labelledby="q6">
+    <span class="label">Our answer</span>
+    <h1 id="q6" tabindex="-1" aria-live="polite"></h1>
+    <p class="hint" id="why"></p>
+    <span class="score" id="score"></span>
+    <div class="gaps" id="gaps" hidden><span class="label" id="gapshead"></span><ul id="gaplist"></ul></div>
+  </section>
+
+  <section class="step" data-step="7" aria-labelledby="q7">
+    <span class="label">Last thing</span>
+    <h1 id="q7" tabindex="-1">Who are you?</h1>
+    <p class="hint">So we know who is asking.</p>
+    <div class="fields">
+      <div class="two">
+        <div class="field"><label for="company">Company</label><input type="text" id="company" name="company" autocomplete="organization" maxlength="80"></div>
+        <div class="field"><label for="who">Your name</label><input type="text" id="who" name="who" autocomplete="name" maxlength="80"></div>
+      </div>
+      <div class="field"><label for="first">The first thing you would have it do <i>(if you know)</i></label><input type="text" id="first" name="first" maxlength="200" placeholder="Send the Monday report"></div>
+    </div>
+    <p class="fine">This opens WhatsApp with your answers. Nothing is sent until you press send there.</p>
+  </section>
+
+  <div class="go">
+    <button class="btn back" type="button" id="back" hidden>Back</button>
+    <button class="btn" type="submit" id="next">Next</button>
+    <span class="err" id="err" role="alert"></span>
+  </div>
+</form>
+<noscript><p class="hint">This page needs JavaScript. You can also <a href="https://wa.me/962798885558?text=Hi%20za3tar%2C%20we%27d%20like%20to%20start%20our%20setup." style="border-bottom:1.5px solid">message us on WhatsApp</a>.</p></noscript>
+</main>
+
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<script>
+/* six questions, each worth 0 to 2, then a straight answer both ways. The answers become one WhatsApp message and are kept nowhere else. */
+(function(){
+  var form=document.getElementById('fit');if(!form)return;
+  var Q=[{"n": "use", "short": "Uses AI", "opts": ["Not really", "A few of us do", "Most of us, every day"], "gap": "Get your team using AI every day."}, {"n": "pays", "short": "Who pays", "opts": ["Nobody. We use the free ones", "People pay for their own", "The company pays"], "gap": "Pay for AI accounts for the people who use it."}, {"n": "lead", "short": "Person in charge", "opts": ["Not yet", "Curious, not committed", "Yes, fully"], "gap": "Get the person in charge on board."}, {"n": "work", "short": "Knows what to do with it", "opts": ["Not yet", "Roughly", "Yes, I have a list"], "gap": "Write down three jobs that come back every week."}, {"n": "tools", "short": "Where the work is", "opts": ["In people’s heads", "All over the place", "In tools, like sheets, email or a CRM"], "gap": "Put that work in a tool, like a sheet or a CRM."}, {"n": "time", "short": "Someone to own it", "opts": ["No one has time", "Someone, now and then", "Yes, a few hours a week"], "gap": "Pick one person to own this for a few hours a week."}];
+  var steps=[].slice.call(form.querySelectorAll('.step')),bars=[].slice.call(document.querySelectorAll('.prog i')),
+      zed=document.getElementById('zed'),back=document.getElementById('back'),next=document.getElementById('next'),err=document.getElementById('err'),
+      WA='https://wa.me/962798885558?text=',RESULT=Q.length,LAST=steps.length-1,cur=0;
+  function val(n){var el=form.elements[n];return el&&typeof el.value==='string'?el.value.trim().replace(/\s+/g,' '):''}
+  function ans(n){var c=form.querySelector('input[name="'+n+'"]:checked');return c?+c.value:-1}
+  /* under half marks we say not yet; a full or near-full card means talk; in between, yes with something to settle */
+  function verdict(){
+    var total=0,gaps=[];
+    Q.forEach(function(q){var a=ans(q.n);total+=a;if(a<2)gaps.push({a:a,t:q.gap})});
+    gaps.sort(function(x,y){return x.a-y.a});
+    var v=total>=9?{k:'yes',h:'Yes. Let’s talk.',w:'Your team already uses AI and you know what you want it to do. You are ready for a setup.',g:'Worth doing as we start'}
+      :total>=6?{k:'maybe',h:'Maybe. A few things first.',w:'You are close. Sort these out and a setup will work much better.',g:'Do these first'}
+      :{k:'no',h:'Not yet.',w:'A setup would be too early for your team right now. Start with these. You don’t need us for any of it.',g:'Start here'};
+    v.total=total;v.gaps=gaps.slice(0,3).map(function(g){return g.t});return v;
+  }
+  function message(){
+    var v=verdict(),lines=['Hi za3tar, I took the assessment.','','Result: '+v.h+' ('+v.total+' of '+Q.length*2+')'];
+    Q.forEach(function(q){lines.push(q.short+': '+q.opts[ans(q.n)])});
+    if(val('first'))lines.push('First job: '+val('first'));
+    lines.push('Company: '+val('company'));
+    lines.push('Contact: '+val('who'));
+    return lines.join('\n');
+  }
+  function paint(){
+    var v=verdict();
+    document.getElementById('q6').textContent=v.h;
+    document.getElementById('why').textContent=v.w;
+    var sc=document.getElementById('score');sc.textContent=v.total+' of '+Q.length*2;sc.className='score'+(v.k==='no'?' low':'');
+    var box=document.getElementById('gaps'),list=document.getElementById('gaplist');
+    box.hidden=!v.gaps.length;document.getElementById('gapshead').textContent=v.g;list.textContent='';
+    v.gaps.forEach(function(t){var li=document.createElement('li');li.appendChild(document.createElement('span')).textContent=t;list.appendChild(li)});
+    return v;
+  }
+  function show(k,focus){
+    cur=k;err.textContent='';
+    var v=k===RESULT?paint():null;
+    steps.forEach(function(s,j){s.classList.toggle('on',j===k)});
+    bars.forEach(function(b,j){b.classList.toggle('on',j<=k)});
+    back.hidden=k===0;
+    zed.classList.toggle('q',k<RESULT);if(v)zed.setAttribute('data-v',v.k);else zed.removeAttribute('data-v');
+    if(focus){zed.classList.remove('nod');void zed.offsetWidth;zed.classList.add('nod')}
+    next.textContent=k===LAST?'Send on WhatsApp →':k===RESULT?(v.k==='no'?'Send them anyway →':'Send my answers →'):'Next';
+    if(focus){var f=k>=RESULT?steps[k].querySelector(k===LAST?'input':'h1'):(steps[k].querySelector('input:checked')||steps[k].querySelector('h1'));if(f)f.focus({preventScroll:true});window.scrollTo(0,0)}
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(cur<RESULT&&ans(Q[cur].n)<0){err.textContent='Pick one to go on.';return}
+    if(cur===LAST){
+      if(!val('company')||!val('who')){err.textContent='Add your company and your name.';form.elements[val('company')?'who':'company'].focus();return}
+      window.open(WA+encodeURIComponent(message()),'_blank','noopener');return;
+    }
+    show(cur+1,true);
+  });
+  back.addEventListener('click',function(){if(cur>0)show(cur-1,true)});
+  form.addEventListener('input',function(){err.textContent=''});
+  /* a tap or click on an answer is the whole answer, so move on; the keyboard uses Next */
+  form.addEventListener('click',function(e){
+    if(e.target.type!=='radio'||e.detail<1||cur>=RESULT)return;
+    var at=cur;setTimeout(function(){if(cur===at)show(at+1,true)},240);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
