@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The za3tar app is open source</title>
+<meta name="description" content="The za3tar app is open source: a Mac app that keeps a small team's work in one picture. Open it in your browser on a made-up agency, or read and run the code. It runs on your own keys, with no account and no telemetry.">
+<meta property="og:title" content="The za3tar app is open source">
+<meta property="og:description" content="A Mac app that keeps a small team's work in one picture. Open it in your browser, or read and run the code.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://za3tar.ai/open-source/">
+<meta property="og:image" content="https://za3tar.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://za3tar.ai/open-source/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F2EEE2">
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1710;--paper:#F2EEE2;--card:#FAF8F1;--thyme:#C6DE3E;--olive:#6F7F5A;--ink-66:rgba(11,23,16,.66);--ink-18:rgba(11,23,16,.18);--ink-08:rgba(11,23,16,.08);
+  --sans:"Archivo",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-66)}
+.page{max-width:1440px;margin:0 auto;padding:0 var(--pad) 40px}
+nav{display:flex;align-items:center;justify-content:space-between;height:clamp(52px,8vh,68px)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-stretch:78%;font-size:20px}
+.navlinks{display:flex;gap:clamp(18px,2.4vw,32px);font-weight:600;font-size:16px}
+.navlinks a{border-bottom:1.5px solid transparent;padding-bottom:1px}
+.navlinks a:hover,.navlinks a[aria-current]{border-bottom-color:var(--ink)}
+
+/* the repository, the way a code host shows it */
+.repo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(8px,2vh,22px)}
+.repo svg{width:26px;height:26px;flex:none}
+.repo h1{font-size:clamp(22px,2.4vw,28px);font-weight:500;font-stretch:92%;letter-spacing:-.01em;line-height:1.1}
+.repo h1 span{color:var(--ink-66)}
+.repo h1 b{font-weight:800}
+.pill{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;line-height:1;padding:5px 10px;border-radius:999px;border:1px solid var(--ink-18);color:var(--ink-66)}
+.pill.on{background:var(--thyme);border-color:transparent;color:var(--ink)}
+.about{margin-top:10px;font-size:clamp(17px,1.6vw,21px);line-height:1.35;max-width:46ch;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:16px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--ink);transition:transform .15s}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,3vw,44px);margin-top:clamp(20px,3.4vh,32px);align-items:start}
+.box{background:var(--card);border:1px solid var(--ink-18);border-radius:14px;overflow:hidden}
+.boxhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:10px 16px;border-bottom:1px solid var(--ink-18);background:var(--paper);font-size:13.5px;color:var(--ink-66)}
+.boxhead b{color:var(--ink);font-weight:700}
+.branch{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12.5px;color:var(--ink);padding:3px 9px;border:1px solid var(--ink-18);border-radius:8px;background:var(--card)}
+.files{list-style:none;padding:0}
+.files li+li{border-top:1px solid var(--ink-08)}
+.files a{display:grid;grid-template-columns:18px minmax(96px,170px) 1fr;gap:12px;align-items:center;padding:9px 16px;font-size:14.5px}
+.files a:hover{background:var(--paper)}
+.files svg{width:16px;height:16px;color:var(--olive)}
+.files b{font-family:var(--mono);font-size:13.5px;font-weight:600}
+.files span{color:var(--ink-66);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.readme{margin-top:18px}
+.md{padding:clamp(18px,2.6vw,30px)}
+.md h2{font-size:clamp(20px,2vw,24px);font-weight:800;font-stretch:90%;letter-spacing:-.02em;line-height:1.15;margin-top:26px;padding-bottom:8px;border-bottom:1px solid var(--ink-08)}
+.md h2:first-child{margin-top:0}
+.md p{margin-top:12px;font-size:16px;max-width:68ch;text-wrap:pretty}
+.md p a,.md li a,.side a{font-weight:600;border-bottom:1px solid var(--ink)}
+.md .note{margin-top:14px;padding:10px 14px;border-left:3px solid var(--thyme);background:var(--paper);border-radius:0 8px 8px 0;font-size:15px}
+.md img{display:block;width:100%;height:auto;margin-top:16px;border:1px solid var(--ink-18);border-radius:10px}
+.md pre{margin-top:12px;padding:14px 16px;background:var(--ink);color:var(--paper);border-radius:10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.md code{font-family:var(--mono);font-size:.92em}
+.md ul{margin-top:10px;padding-left:20px;font-size:16px;display:grid;gap:4px;max-width:68ch}
+.md table{margin-top:12px;border-collapse:collapse;font-size:15px;width:100%}
+.md th,.md td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--ink-08);vertical-align:top}
+.md th{font-size:12.5px;color:var(--ink-66);font-weight:600}
+
+.side h2{font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:8px}
+.side section+section{margin-top:22px;padding-top:20px;border-top:1px solid var(--ink-18)}
+.side p{font-size:15px;color:var(--ink-66);text-wrap:pretty}
+.facts{list-style:none;padding:0;display:grid;gap:9px;font-size:15px}
+.facts li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.facts svg{width:16px;height:16px;margin-top:3px;color:var(--olive)}
+.facts small{display:block;font-size:13px;color:var(--ink-66);line-height:1.35}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.links{list-style:none;padding:0;display:grid;gap:7px;font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink-18);margin-top:36px;padding-top:14px}
+.foot a{margin-left:22px;padding:4px 0}
+.foot a:hover{color:var(--ink)}
+@media(max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .files a{grid-template-columns:18px 1fr;gap:2px 12px}
+  .files span{grid-column:2;white-space:normal;font-size:13.5px}
+  .foot a:first-child{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<nav><a class="logo" href="/"><svg viewBox="56 14 134 134" width="20" height="20" aria-hidden="true"><defs><clipPath id="zt"><path d="M0 0H190V14C147.2 88 102 128 56 148L0 200Z"/></clipPath><clipPath id="zb"><path d="M56 148C150 140 195.4 96 190 14H200V200H56Z"/></clipPath></defs><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg>za3tar</a><span class="navlinks"><a href="/examples/">examples</a><a href="/method/">thesis</a><a href="/open-source/" aria-current="page">app</a></span></nav>
+
+<main>
+  <header>
+    <div class="repo">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#0B1710" d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.5 2.5 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.5 2.5 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+      <h1><span>arhadd /</span> <b>za3tar</b></h1>
+      <span class="pill">Public</span><span class="pill on">Open source</span>
+    </div>
+    <p class="about">The za3tar app: one place on your Mac for the work that is moving. The code is open, and it runs on your own keys.</p>
+    <p class="go"><a class="btn" href="/app/">Open the app in your browser →</a><a class="btn ghost" href="https://github.com/arhadd/za3tar" target="_blank" rel="noopener">Read the code on GitHub ↗</a></p>
+  </header>
+
+  <div class="cols">
+    <div>
+      <div class="box">
+        <div class="boxhead"><span class="branch">main</span><span>The app is <b>AGPL-3.0</b>. The assistant protocol is <b>Apache-2.0</b>.</span></div>
+        <ul class="files">
+          <li><a href="https://github.com/arhadd/za3tar/tree/main/src" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg><b>src</b><span>The interface: React and TypeScript</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/tree/main/src-tauri" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg><b>src-tauri</b><span>The core of the Mac app: Rust, on Tauri v2</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/tree/main/capture" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg><b>capture</b><span>Records a call on your Mac with no bot joining: Swift</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/tree/main/proxy" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg><b>proxy</b><span>A small server for a team that shares one set of keys</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/tree/main/docs" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1Z"/></svg><b>docs</b><span>Install, privacy, and the open assistant protocol</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/LICENSE" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688Z"/></svg><b>LICENSE</b><span>GNU AGPL-3.0-only</span></a></li>
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/README.md" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688Z"/></svg><b>README.md</b><span>What it is and how to run it</span></a></li>
+        </ul>
+      </div>
+
+      <div class="box readme">
+        <div class="boxhead"><b>README</b><span>The short version. The full one is on GitHub.</span></div>
+        <div class="md">
+          <h2>What it is</h2>
+          <p>Za3tar is an open-source Mac app that keeps a small team’s work in one picture: workspaces, the projects inside them, the people involved, what was decided, and what is still open. Meetings are the main way things get in. You press Record, talk, and the outcome is filed where it belongs.</p>
+          <p>It runs on your Mac, on your own provider keys. No account is needed and there is no telemetry.</p>
+          <p class="note"><b>Early build.</b> Za3tar works today, but there is no signed download yet. For now you run it from source.</p>
+          <a href="/app/" aria-label="Open the app in your browser"><img src="/media/app-home.jpg" width="1600" height="1000" loading="lazy" alt="Za3tar Home: workspaces, what needs you, recent notes, and what your assistant is doing"></a>
+
+          <h2>Try it in two minutes</h2>
+          <p>No keys, no Mac permissions, any OS. This runs the whole interface in your browser on a made-up agency. Or skip the terminal and <a href="/app/">open it right here</a>.</p>
+<pre>git clone https://github.com/arhadd/za3tar.git
+cd za3tar
+npm install
+npm run dev</pre>
+          <p>Open <code>http://localhost:1420</code> and look around. Nothing is saved.</p>
+
+          <h2>Bring your own keys</h2>
+          <p>Za3tar has no built-in AI account. You add keys from the providers you choose, and each call goes from your Mac straight to that provider, billed to you.</p>
+
+          <h2>Connect your own assistant</h2>
+          <p>Za3tar ships no agent. If you already run one, connect it and Za3tar can pass it work. The protocol between them is open, so any agent, open or commercial, can implement it. Nothing acts without you: the assistant answers, you apply.</p>
+
+          <h2>Privacy</h2>
+          <p>Audio, transcripts, notes, contacts and to-dos are stored on your Mac. There is no telemetry and no cloud sync. Processing is not offline: each provider you configure receives only what its step needs.</p>
+
+          <h2>Licence</h2>
+          <table>
+            <tr><th>Part</th><th>Licence</th></tr>
+            <tr><td>The app and capture code</td><td>GNU AGPL-3.0-only</td></tr>
+            <tr><td>The assistant protocol</td><td>Apache-2.0</td></tr>
+            <tr><td>This website and the brand marks</td><td>Not licensed for reuse</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <section>
+        <h2>About</h2>
+        <ul class="facts">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8.75.75V2h.985c.304 0 .603.08.867.231l1.29.736c.038.022.08.033.124.033h2.234a.75.75 0 0 1 0 1.5h-.427l2.111 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.006.005-.01.01a3 3 0 0 1-.38.293c-.25.166-.61.35-1.07.48-.46.132-1.02.21-1.68.21-.66 0-1.21-.078-1.67-.21a3.8 3.8 0 0 1-1.08-.48 3 3 0 0 1-.38-.292l-.01-.01-.01-.01-.53-.53.53.53a.75.75 0 0 1-.15-.838L11.178 4.5h-.162c-.305 0-.604-.079-.868-.231l-1.29-.736a.25.25 0 0 0-.124-.033H8.75V13h2.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1 0-1.5h2.5V3.5h-.984a.25.25 0 0 0-.124.033l-1.289.737c-.265.15-.564.23-.869.23h-.162l2.112 4.692a.75.75 0 0 1-.154.838l-.53-.53.529.531-.001.002-.002.002-.006.006-.016.015-.045.04c-.21.176-.441.327-.686.45C4.556 10.78 3.88 11 3 11a4.5 4.5 0 0 1-2.023-.454 3.5 3.5 0 0 1-.686-.45l-.045-.04-.016-.015-.006-.006-.004-.004v-.001a.75.75 0 0 1-.154-.838L2.178 4.5H1.75a.75.75 0 0 1 0-1.5h2.234a.25.25 0 0 0 .125-.033l1.288-.737c.265-.15.564-.23.869-.23h.984V.75a.75.75 0 0 1 1.5 0Zm2.945 8.477c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L13 6.327Zm-10 0c.285.135.718.273 1.305.273s1.02-.138 1.305-.273L3 6.327Z"/></svg><div>AGPL-3.0 and Apache-2.0<small>The app is AGPL. The protocol is Apache, so any agent can implement it.</small></div></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M10.5 0a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-7.3 5.2l-.6.6a.75.75 0 0 1-.53.22H6.5v1.07a.75.75 0 0 1-.75.75H4.5v1.25a.75.75 0 0 1-.75.75h-3A.75.75 0 0 1 0 14.6v-2.4c0-.2.08-.39.22-.53l5.08-5.08A5.5 5.5 0 0 1 10.5 0Zm-4 5.5c0 .47.08.92.23 1.34a.75.75 0 0 1-.18.78L1.5 12.67V13.84h1.5V12.6a.75.75 0 0 1 .75-.75H5v-1.07a.75.75 0 0 1 .75-.75h1.51l.62-.62a.75.75 0 0 1 .78-.18A4 4 0 1 0 6.5 5.5ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg><div>Bring your own keys<small>No built-in AI account. Each call goes from your Mac to the provider you chose.</small></div></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 4a4 4 0 0 1 8 0v2h.25c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5.5C2 6.784 2.784 6 3.75 6H4Zm6.5 2V4a2.5 2.5 0 0 0-5 0v2ZM3.75 7.5a.25.25 0 0 0-.25.25v5.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25Z"/></svg><div>No account, no telemetry<small>Your recordings and notes are stored on your Mac.</small></div></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1.75 2.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25ZM0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 14.25 12h-3.727c.099 1.041.52 1.872 1.292 2.757A.75.75 0 0 1 11.25 16h-6.5a.75.75 0 0 1-.565-1.243c.772-.885 1.192-1.716 1.292-2.757H1.75A1.75 1.75 0 0 1 0 10.25ZM9.018 12H6.982a5.7 5.7 0 0 1-.765 2.5h3.566a5.7 5.7 0 0 1-.765-2.5Z"/></svg><div>macOS 14.4 or later<small>The browser demo runs on any OS.</small></div></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Built with</h2>
+        <div class="tags"><span class="pill">Tauri v2</span><span class="pill">Rust</span><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">Tailwind CSS</span><span class="pill">Swift</span></div>
+      </section>
+      <section>
+        <h2>Read more</h2>
+        <ul class="links">
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/docs/INSTALL.md" target="_blank" rel="noopener">Install the real app ↗</a></li>
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/docs/PRIVACY.md" target="_blank" rel="noopener">Where your data goes ↗</a></li>
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/docs/AGENT-PROTOCOL.md" target="_blank" rel="noopener">The assistant protocol ↗</a></li>
+          <li><a href="https://github.com/arhadd/za3tar/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute ↗</a></li>
+          <li><a href="/how/">How the work moves →</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Want it set up for your team?</h2>
+        <p>The app only shows things together. The setup is the point: an assistant in your chat, connected to your tools.</p>
+        <p class="go"><a class="btn" href="/start/">Do a readiness assessment →</a></p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot mono"><span>za3tar · Dubai</span><span><a href="/start/">Readiness assessment →</a><a href="/llms.txt">llms.txt</a></span></footer>
+</div>
+</body>
+</html>

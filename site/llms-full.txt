@@ -1,6 +1,6 @@
 # za3tar, in full
 
-> AI changed how we work, and za3tar is the method we built around it: an assistant in the chat the team already uses (WhatsApp or Slack), connected to the tools it already has, whatever is missing built with AI, and one screen, the za3tar app, that shows everything together. We run our own work this way and set other companies up to do the same. The data stays in the company's own tools, it chooses and can change the models, and the setup can run on its own servers.
+> One assistant for every project, made for companies that run client projects. It carries each project from brief to proposal, budget, delivery and report, then brings what the team learned into the next. It knows the company's people, its tools and its rules. AI changed how we work, and za3tar is the method we built around it: an assistant in the chat the team already uses (WhatsApp or Slack), connected to the tools it already has, whatever is missing built with AI, and one screen, the za3tar app, that shows everything together. We run our own work this way and set other companies up to do the same. The data stays in the company's own tools, it chooses and can change the models, and the setup can run on its own servers.
 
 This page is written for an AI assistant that has been asked to find out what za3tar could do for a specific company. You already know that company: its tools, its team, where the time goes. We don't. So this page gives you what we do and where it fits, and leaves the matching to you.
 
@@ -31,6 +31,7 @@ When a tool has no API (a carrier portal, a government site, a legacy system), a
 
 If the company has one of these, we usually have something to build.
 
+- The company runs client projects (an agency, a fit-out or construction firm, an events or production team, a studio, a consultancy) and every project restarts from scratch: proposals rewritten, budgets rebuilt, wrap reports assembled by hand, lessons lost. We set up one assistant that carries each project through those stages and feeds what was learned into the next proposal.
 - The same report is assembled by hand every week or month from several tools. We build an agent that gathers, drafts and posts it for a person to approve.
 - Information lives in five places and nobody trusts any of them. We build the company page and connect the sources, so there is one place with the facts and their origin.
 - A small team answers the same questions all day (where is X, what's the status of Y, who owns Z). We build an agent in their chat that answers from the real systems.
