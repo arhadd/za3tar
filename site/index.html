@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>za3tar — AI changed how we work</title>
-<meta name="description" content="AI changed how we work. za3tar is the method we built around it: an assistant in the chat you already use, connected to your tools, with one place that connects it all. We run our own work this way and set other teams up to do the same.">
-<meta property="og:title" content="za3tar — AI changed how we work">
-<meta property="og:description" content="AI changed how we work. za3tar is the method we built around it: an assistant in the chat you already use, connected to your tools, with one place that connects it all. We run our own work this way and set other teams up to do the same.">
+<title>za3tar — one assistant for your company</title>
+<meta name="description" content="One assistant for your company. It knows your people, your tools and your rules, and it lives in the chat you already use. AI changed how we work, and za3tar is the method we built around it. We run our own work this way and set other teams up to do the same.">
+<meta property="og:title" content="za3tar — one assistant for your company">
+<meta property="og:description" content="One assistant for your company. It knows your people, your tools and your rules, and it lives in the chat you already use. AI changed how we work, and za3tar is the method we built around it. We run our own work this way and set other teams up to do the same.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://za3tar.ai/">
 <meta property="og:image" content="https://za3tar.ai/og.png">
@@ -29,7 +29,7 @@
       "name": "za3tar",
       "url": "https://za3tar.ai/",
       "logo": "https://za3tar.ai/brand/mark.svg",
-      "description": "AI changed how we work. za3tar is the method we built around it: an assistant in the chat you already use, connected to your tools, with one place that connects it all. We run our own work this way and set other teams up to do the same.",
+      "description": "One assistant for your company. It knows your people, your tools and your rules, and it lives in the chat you already use. AI changed how we work, and za3tar is the method we built around it. We run our own work this way and set other teams up to do the same.",
       "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
       "areaServed": "Middle East",
       "knowsAbout": ["AI adoption", "AI agents", "workflow automation", "tool integration", "hands-on AI training"],
@@ -79,7 +79,6 @@ main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);a
 
 /* the pitch: one block, centred against the example beside it */
 h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;letter-spacing:-.035em;line-height:.96}
-.last{display:block;white-space:nowrap}
 .lede>p{margin-top:calc(var(--u)*3);font-size:clamp(17px,min(1.5vw,2.6vh),20px);line-height:1.45;max-width:40ch;text-wrap:pretty}
 .lede>.cta{margin-top:calc(var(--u)*4);max-width:none}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;line-height:1.2;padding:14px 26px;border-radius:999px;transition:transform .15s}
@@ -88,9 +87,6 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
 .keeps li{display:flex;align-items:baseline;gap:12px}
 .keeps li::before{content:"";flex:none;width:5px;height:9px;margin-left:3px;border:solid var(--olive);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 
-/* the last word of the headline flips through the work AI changed: each letter scrambles, then lands */
-.flip{font-family:var(--mono);font-weight:700;color:var(--olive);letter-spacing:-.04em}
-.flip .fc{display:inline-block;min-width:.1em}
 
 /* the example: pick an agent, read one run of its work */
 .showhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;margin-bottom:calc(var(--u)*1.5)}
@@ -221,8 +217,8 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
 
 <main>
   <div class="lede">
-    <h1 aria-label="AI changed how we work.">AI changed how we <span class="last" aria-hidden="true"><span class="flip" id="flip">work</span>.</span></h1>
-    <p>We set your team up with an assistant in the chat you already use, connected to your tools. It does the work. The direction, the taste and the decisions are yours.</p>
+    <h1>One assistant for your company.</h1>
+    <p>It knows your people, your tools and your rules. It lives in the chat you already use, and your team decides what it does.</p>
     <p class="cta"><a class="btn" href="/start/">Take the assessment →</a></p>
     <ul class="keeps">
       <li>Your data stays in your tools.</li>
@@ -268,31 +264,6 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
 <footer class="foot mono"><span>za3tar · Dubai</span><span><a href="/start/">Take the assessment →</a><a href="/llms.txt">llms.txt</a></span></footer>
 </div>
 
-<script>
-/* the headline's last word: every 2.4s each letter scrambles for a moment, then lands on the next word */
-(function(){
-  var el=document.getElementById('flip');if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var WORDS=['work','build','sell','ship','report','deliver','design','market'],ABC='abcdefghijklmnopqrstuvwxyz',i=0,timers=[],loop=null;
-  function ch(c){var sp=document.createElement('span');sp.className='fc';sp.textContent=c;return sp}
-  function set(w){el.textContent='';for(var k=0;k<w.length;k++)el.appendChild(ch(w[k]))}
-  function flip(w){
-    while(el.childNodes.length<w.length)el.appendChild(ch(''));
-    [].slice.call(el.childNodes).forEach(function(node,k){
-      var want=k<w.length?w[k]:null,n=0;
-      function tick(){
-        if(n<5){node.textContent=ABC[Math.floor(26*Math.random())];n++;timers.push(setTimeout(tick,40))}
-        else if(want===null)node.remove();
-        else node.textContent=want;
-      }
-      timers.push(setTimeout(tick,30*k));
-    });
-  }
-  function start(){if(!loop)loop=setInterval(function(){i=(i+1)%WORDS.length;flip(WORDS[i])},2400)}
-  function stop(){clearInterval(loop);loop=null;timers.forEach(clearTimeout);timers=[];set(WORDS[i])}
-  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
-  set(WORDS[0]);if(!document.hidden)start();
-})();
-</script>
 <script>
 /* one run per agent: a note comes in, the agent works through its steps on its own, and stops where it needs a yes.
    The companies are made up; the restaurant and construction ones are the same stories as /how/. */
