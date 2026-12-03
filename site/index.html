@@ -225,7 +225,7 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
   </div>
 
   <section class="show" aria-label="One project, start to finish, with the assistant at work in each stage">
-    <div class="showhead"><span class="mono">One project, start to finish</span><span class="quiet">A made-up agency. Nothing is sent. <a class="real" href="/examples/">See two real ones →</a></span></div>
+    <div class="showhead"><span class="mono">One project, start to finish</span><span class="quiet">Follow a made-up agency through one client project. Pick a stage to see what the assistant does, then give the yes. Nothing is sent. <a class="real" href="/examples/">See two real ones →</a></span></div>
     <div class="tabs" role="tablist" aria-label="Pick a stage">
       <button class="tab" type="button" role="tab" id="t-proposal" aria-controls="chat" aria-selected="true">Proposals</button>
       <button class="tab" type="button" role="tab" id="t-budget" aria-controls="chat" aria-selected="false" tabindex="-1">Budgets</button>
@@ -235,7 +235,7 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
       <a class="tab yours" href="/start/">Yours →</a>
     </div>
     <div class="chat" id="chat" role="tabpanel" aria-labelledby="t-agency" data-state="ask">
-      <div class="chead"><img src="/agents/ops.svg" alt=""><div><b>Proposal</b><span class="sub">Brief in, proposal out</span></div><span class="state">Needs your yes</span></div>
+      <div class="chead"><img src="/agents/ops.svg" alt=""><div><b>Proposals</b><span class="sub">A brief comes in, a priced proposal goes out</span></div><span class="state">Needs your yes</span></div>
       <div class="cbody">
         <div class="came"><span class="in" aria-hidden="true"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 4.8v7.4M5.8 9.3L9 12.5l3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><q>Sama want to see how launch week went. Can we get them a report by Thursday?</q><small>Came in · Lina · voice note · WhatsApp · 9:42</small></div>
         <ol class="steps" aria-label="What the agent did"><li class="done"><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pulled the week’s numbers from Instagram and TikTok</span><span class="tool">Socials</span></li><li class="done"><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Pulled spend and results from the ad account</span><span class="tool">Ad account</span></li><li class="done"><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Compared them with the week before</span><span class="tool">Sheets</span></li><li class="done"><span class="dot"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Built the report, with the three posts that did best</span><span class="tool">Report</span></li></ol>
@@ -254,23 +254,23 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
    The companies are made up; the restaurant and construction ones are the same stories as /how/. */
 (function(){
   var STORIES=[
-    {id:'proposal',name:'Proposals',img:'/agents/ops.svg',desc:'Brief in, proposal out',
+    {id:'proposal',name:'Proposals',img:'/agents/ops.svg',desc:'A brief comes in, a priced proposal goes out',
       who:'Lina',voice:true,where:'WhatsApp',note:'Sama’s team wants a launch event in March. Can we send something by Sunday?',
       steps:['Read the brief','Found three similar past jobs','Drafted the proposal','Priced it from real costs'],
       pic:'proposal',ask:'Send the proposal to Sama?',yes:'Yes, send it',then:'Sent. It follows up Tuesday if Sama goes quiet.'},
-    {id:'budget',name:'Budgets',img:'/agents/ops.svg',desc:'Signed, so the money gets a plan',
+    {id:'budget',name:'Budgets',img:'/agents/ops.svg',desc:'The client signed, so the money gets a plan',
       who:'Omar',voice:false,where:'Slack',note:'Sama signed. Can we set up the budget?',
       steps:['Turned the proposal into a budget','Got quotes from three vendors','Set alerts for overspend','Shared it with finance'],
       pic:'budget',ask:'Approve the vendor deposits?',yes:'Yes, pay them',then:'Paid. Each one is logged against the budget.'},
-    {id:'delivery',name:'Delivery',img:'/agents/build.svg',desc:'The plan moves, everyone moves with it',
+    {id:'delivery',name:'Delivery',img:'/agents/build.svg',desc:'The plan changes, and everyone hears at once',
       who:'Karim',voice:true,where:'WhatsApp',note:'The venue moved load-in a day earlier.',
       steps:['Moved the crew schedule','Told the AV and catering teams','Updated the run sheet','Priced one overtime shift'],
       pic:'plan',ask:'Approve the overtime?',yes:'Yes, approve',then:'Approved. The budget already shows it.'},
-    {id:'report',name:'Reporting',img:'/agents/ops.svg',desc:'The wrap report writes itself',
+    {id:'report',name:'Reporting',img:'/agents/ops.svg',desc:'The wrap report, built from the real numbers',
       who:'Lina',voice:false,where:'WhatsApp',note:'Event’s done. Sama wants the wrap report Thursday.',
       steps:['Pulled guest numbers and socials','Checked spend against budget','Picked the best photos','Built the report'],
       pic:'report',ask:'Share the report with Sama’s team?',yes:'Yes, share it',then:'Shared, with a link to book the next one.'},
-    {id:'improve',name:'Improving',img:'/agents/ops.svg',desc:'Every project makes the next one better',
+    {id:'improve',name:'Improving',img:'/agents/ops.svg',desc:'What ran over and what worked, fed into the next one',
       who:'Monday review',voice:false,where:'WhatsApp',note:'What did the March launch teach us?',
       steps:['Found where costs ran over','Noted what the client loved','Updated the price guide','Updated the proposal template'],
       pic:'learn',ask:'Use these in the next proposal?',yes:'Yes, use them',then:'Done. The next proposal starts from here.'}
