@@ -83,11 +83,13 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
 .lede>.cta{margin-top:calc(var(--u)*2.75);max-width:none}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;line-height:1.2;padding:14px 26px;border-radius:999px;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
-/* how we build it: three numbered rows */
+/* how we build it: four rows, the Z marks the step */
 .buildhead{display:block;margin-top:calc(var(--u)*2.5)}
-.build{list-style:none;padding:0;margin-top:calc(var(--u)*1.25);display:grid;gap:calc(var(--u)*.7);counter-reset:b}
-.build li{display:flex;align-items:center;gap:10px;counter-increment:b;font-size:15.5px;line-height:1.35}
-.build li::before{content:counter(b);flex:none;width:24px;height:24px;border-radius:50%;background:var(--thyme);display:grid;place-items:center;font-weight:800;font-size:13px}
+.build{list-style:none;padding:0;margin-top:calc(var(--u)*1.25);display:grid;gap:calc(var(--u)*.7)}
+.build li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.35}
+/* the Z builds up one piece per step: the eye, the top bar, the stroke, the whole mark */
+.build svg{flex:none;width:24px;height:24px}
+.build svg .f{opacity:.13}
 .build b{font-weight:700;font-stretch:92%}
 .build li>span{color:var(--ink-66)}.build b{color:var(--ink)}
 .lede>p.keepline{margin-top:calc(var(--u)*1.5);max-width:none;font-size:13.5px;color:var(--ink-66)}
@@ -213,10 +215,10 @@ h1{font-size:clamp(40px,min(5vw,9vh),72px);font-weight:800;font-stretch:88%;lett
     <p>Made for companies that run client projects. It carries each one from brief to report, then brings what your team learned into the next. Your people do the work only people can do.</p>
     <span class="mono buildhead">How we build it with you</span>
     <ol class="build">
-      <li><span><b>Set up.</b> We learn your people, tools and rules.</span></li>
-      <li><span><b>Connect.</b> It lives in your WhatsApp or Slack, linked to your tools.</span></li>
-      <li><span><b>Build.</b> Where nothing fits, we build it for you.</span></li>
-      <li><span><b>Hand over.</b> Your team steers and approves. We keep it running.</span></li>
+      <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect class="f" x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path class="f" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="15" fill="#0B1710"/><circle cx="126" cy="36" r="6" fill="#F2EEE2"/></svg><span><b>Set up.</b> We learn your people, tools and rules.</span></li>
+      <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path class="f" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Connect.</b> It lives in your WhatsApp or Slack, linked to your tools.</span></li>
+      <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Build.</b> Where nothing fits, we build it for you.</span></li>
+      <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Hand over.</b> Your team steers and approves. We keep it running.</span></li>
     </ol>
     <p class="cta"><a class="btn" href="/start/">Do a readiness assessment →</a></p>
     <p class="keepline">Your data stays in your tools · you choose the models · open source</p>
