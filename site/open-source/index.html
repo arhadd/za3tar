@@ -95,11 +95,8 @@ nav{display:flex;align-items:center;justify-content:space-between;height:clamp(5
   .foot a:first-child{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
-
-/* the mark is the Z of the wordmark: cap height, on the baseline, tight to "a3tar" */
-a.logo{align-items:baseline;gap:.04em}
-a.logo svg{height:.74em;width:auto}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="page">
@@ -113,7 +110,7 @@ a.logo svg{height:.74em;width:auto}
       <span class="pill">Public</span><span class="pill on">Open source</span>
     </div>
     <p class="about">The za3tar app: one place on your Mac for the work that is moving. The code is open, and it runs on your own keys.</p>
-    <p class="go"><a class="btn" href="/app/">Open the app in your browser →</a><a class="btn ghost" href="https://github.com/arhadd/za3tar" target="_blank" rel="noopener">Read the code on GitHub ↗</a></p>
+    <p class="go"><a class="btn" href="/app/">Open the app in your browser <span class="arr">→</span></a><a class="btn ghost" href="https://github.com/arhadd/za3tar" target="_blank" rel="noopener">Read the code on GitHub ↗</a></p>
   </header>
 
   <div class="cols">
@@ -195,7 +192,7 @@ npm run dev</pre>
       <section>
         <h2>Want it set up for your team?</h2>
         <p>The app only shows things together. The setup is the point: an assistant in your chat, connected to your tools.</p>
-        <p class="go"><a class="btn" href="/start/">Do a readiness assessment →</a></p>
+        <p class="go"><a class="btn" href="/start/">Do a readiness assessment <span class="arr">→</span></a></p>
       </section>
     </aside>
   </div>

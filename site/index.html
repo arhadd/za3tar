@@ -67,36 +67,46 @@ button{font-family:inherit;color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* one screen on a laptop: nav, the pitch beside an example (two equal halves) */
-.page{max-width:1440px;margin:0 auto;display:grid;grid-template-rows:auto auto auto auto;padding:0 var(--pad)}
-nav{display:flex;align-items:center;justify-content:space-between;height:calc(var(--u)*10)}
+.page{max-width:1440px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:0 var(--pad)}
+nav{display:flex;align-items:center;justify-content:space-between}
 .logo{display:flex;align-items:center;gap:.28em;font-weight:700;font-stretch:78%;font-size:clamp(34px,min(3.6vw,6.4vh),52px);letter-spacing:-.015em;line-height:1}
 .logo svg{width:auto;height:1.02em;flex:none}
 .logo rect,.logo path{stroke:#0B1710;stroke-width:.8}
 .navlinks{display:flex;gap:clamp(18px,2.4vw,32px);font-weight:600;font-size:16px}
 .navlinks a{border-bottom:1.5px solid transparent;padding-bottom:1px}
 .navlinks a:hover{border-bottom-color:var(--ink)}
-main{min-height:100vh;min-height:100svh;scroll-margin-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center;align-content:center;padding:calc(var(--u)*2) 0 calc(var(--u)*3)}
+main{display:block}
+/* the two sections under the first screen: how we build it, then one project start to finish */
+.how,.example{border-top:1px solid var(--ink-18);padding:clamp(56px,11vh,112px) 0}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--gap);align-items:center;scroll-margin-top:0}
+.how .eyebrow,.example .eyebrow{margin-bottom:calc(var(--u)*2.5)}
+.how .build{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.how .build li{display:grid;align-content:start;gap:14px;padding:22px;border:1px solid var(--ink-18);border-radius:18px;background:rgba(255,255,255,.4);font-size:15.5px;line-height:1.4;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .25s,border-color .25s}
+.how .build li:hover{transform:translateY(-3px);border-color:var(--ink-66);box-shadow:0 14px 30px -20px rgba(11,23,16,.45)}
+.how .build svg{width:40px;height:40px}
+.how .build b{display:block;margin-bottom:2px;font-size:18px}
+.example{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.exhead{text-align:center;margin-bottom:calc(var(--u)*2.5)}
+.example .show{width:100%;max-width:780px}
+.example .showhead{justify-content:center;text-align:center;max-width:62ch;margin-left:auto;margin-right:auto}
+.example{padding:clamp(48px,8vh,96px) 0}
 
 /* the pitch: one block, centred against the example beside it */
 /* the quiet first screen: one line, one button, the mark assembling beside it */
-.hero{position:relative;min-height:calc(100vh - var(--u)*10);min-height:calc(100svh - var(--u)*10);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:var(--gap);padding-bottom:calc(var(--u)*8)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border:1px solid var(--ink-18);border-radius:999px;background:rgba(255,255,255,.35);font-size:13.5px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
-.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--thyme);box-shadow:0 0 0 0 rgba(198,222,62,.7);animation:ping 2.4s ease-out infinite}
+.hero{position:relative;overflow-x:clip;min-height:calc(100vh - clamp(52px,8vh,68px));min-height:calc(100svh - clamp(52px,8vh,68px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:var(--gap);padding-bottom:calc(var(--u)*8)}
 .hero h1{margin-top:calc(var(--u)*3);font-size:clamp(48px,min(7.2vw,12vh),108px);font-weight:800;font-stretch:88%;letter-spacing:-.045em;line-height:.92}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .hero h1 .ln>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.09s}.hero h1 .ln:nth-child(3)>span{animation-delay:.18s}
 .hsub{margin-top:calc(var(--u)*3);font-size:clamp(18px,min(1.6vw,2.8vh),22px);line-height:1.45;max-width:38ch;color:var(--ink-66);text-wrap:pretty}
 .hero .cta{margin-top:calc(var(--u)*4)}
-.hsub,.hero .cta,.chips,.eyebrow{animation:fadeup .8s cubic-bezier(.2,.7,.1,1) both}
-.eyebrow{animation-name:fadeup;animation-delay:0s}.hsub{animation-delay:.35s}.hero .cta{animation-delay:.45s}.chips{animation-delay:.55s}
+.hsub,.hero .cta,.chips,.hero .eyebrow{animation:fadeup .8s cubic-bezier(.2,.7,.1,1) both}
+.hsub{animation-delay:.35s}.hero .cta{animation-delay:.45s}.chips{animation-delay:.55s}
 .hbtn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 24px -12px rgba(11,23,16,.55)}
-.hbtn .arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.1,1)}
-.hbtn:hover .arr{transform:translateX(4px)}
 .chips{list-style:none;padding:0;margin-top:calc(var(--u)*2.25);display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--ink-66)}
 .chips li{display:flex;align-items:center;gap:7px}
 .chips li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--thyme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.3l2 2L9 4' fill='none' stroke='%230B1710' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
-.zwrap{position:relative;display:grid;place-items:center;justify-self:end;width:100%;max-width:440px}
+.zwrap{position:relative;overflow:visible;display:grid;place-items:center;justify-self:end;width:100%;max-width:440px}
 .zwrap::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(198,222,62,.38),rgba(198,222,62,0) 72%);animation:breathe 7s ease-in-out infinite}
 .zwrap::after{content:"";position:absolute;inset:-18%;background-image:radial-gradient(rgba(11,23,16,.16) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 75%);mask-image:radial-gradient(closest-side,#000 30%,transparent 75%);z-index:-1}
 .bigz{position:relative;width:100%;height:auto;overflow:visible}
@@ -127,7 +137,6 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
 .btn{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;line-height:1.2;padding:14px 26px;border-radius:999px;transition:transform .15s}
 .btn:hover{transform:translateY(-1px)}
 /* how we build it: four rows, the Z marks the step */
-.buildhead{display:block;margin-top:calc(var(--u)*2.5)}
 .build{list-style:none;padding:0;margin-top:calc(var(--u)*1.25);display:grid;gap:calc(var(--u)*.7)}
 .build li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.35}
 /* the Z builds up one piece per step: the eye, the top bar, the stroke, the whole mark */
@@ -222,12 +231,16 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
   nav{height:72px;gap:14px}
   .navlinks{gap:12px;font-size:15px}
   .logo{font-size:28px}
-  main{grid-template-columns:minmax(0,1fr);gap:40px;padding:8px 0 40px}
+  .how{grid-template-columns:minmax(0,1fr);gap:32px;padding:56px 0}
+  .how .build{grid-template-columns:minmax(0,1fr)}
+  .how .build li{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;align-items:start}
+  .how .build svg{width:32px;height:32px}
+  .example{padding:56px 0}
+  .exhead{text-align:left;justify-self:start}
   .hero{grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 72px);padding:16px 0 72px;gap:0}
   .zwrap{display:none}
   .hero h1{font-size:clamp(44px,13vw,64px)}
   .hbtn{padding:15px 24px}
-  main{min-height:0}
   h2{font-size:clamp(30px,8.5vw,40px)}
   .lede>p{font-size:17px;max-width:none}
   .tabs{margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:2px var(--pad)}
@@ -252,11 +265,8 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
   .hero *,.zwrap::before,.eyebrow .dot,.down,.down .bob{animation:none!important}.bigz .pupil{transition:none}
   .btn,.yes,.tab,.steps li,.ask,.act,.thumb.build [data-s]{transition:none}.steps li.now .dot,.chat[data-state="run"] .state::before{animation:none}
 }
-
-/* the mark is the Z of the wordmark: cap height, on the baseline, tight to "a3tar" */
-a.logo{align-items:baseline;gap:.04em}
-a.logo svg{height:.74em;width:auto}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="page">
@@ -276,22 +286,29 @@ a.logo svg{height:.74em;width:auto}
   <a class="down mono" href="#how">See how it works <span class="bob">↓</span></a>
 </section>
 
-<main id="how">
+<main>
+<section class="how" id="how">
   <div class="lede">
+    <p class="eyebrow"><span class="dot"></span>How we build it with you</p>
     <h2>For any company whose work comes in projects.</h2>
     <p>It carries each one from brief to report, then brings what your team learned into the next. Your people do the work only people can do.</p>
-    <span class="mono buildhead">How we build it with you</span>
-    <ol class="build">
+    <p class="cta"><a class="btn" href="/start/">Do a readiness assessment <span class="arr">→</span></a></p>
+  </div>
+  <ol class="build">
       <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect class="f" x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path class="f" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="15" fill="#0B1710"/><circle cx="126" cy="36" r="6" fill="#F2EEE2"/></svg><span><b>Set up.</b> We learn your people, tools and rules.</span></li>
       <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path class="f" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Connect.</b> It lives in your WhatsApp or Slack, linked to your tools.</span></li>
       <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect class="f" x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Build.</b> Where nothing fits, we build it for you.</span></li>
       <li><svg viewBox="56 14 134 134" aria-hidden="true"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span><b>Hand over.</b> Your team steers and approves. We keep it running.</span></li>
-    </ol>
-    <p class="cta"><a class="btn" href="/start/">Do a readiness assessment →</a></p>
-  </div>
+  </ol>
+</section>
 
+<section class="example" aria-label="One project, start to finish">
+  <div class="exhead">
+    <p class="eyebrow"><span class="dot"></span>One project, start to finish</p>
+    <h2>Watch it carry a project.</h2>
+  </div>
   <section class="show" aria-label="One project, start to finish, with the assistant at work in each stage">
-    <div class="showhead"><span class="mono">One project, start to finish</span><span class="quiet">Follow a made-up agency through one client project. Pick a stage to see what the assistant does, then give the yes. Nothing is sent. <a class="real" href="/examples/">See two real ones →</a></span></div>
+    <div class="showhead"><span class="quiet">Follow a made-up agency through one client project. Pick a stage to see what the assistant does, then give the yes. Nothing is sent. <a class="real" href="/examples/">See two real ones →</a></span></div>
     <div class="tabs" role="tablist" aria-label="Pick a stage">
       <button class="tab" type="button" role="tab" id="t-proposal" aria-controls="chat" aria-selected="true">Proposals</button>
       <button class="tab" type="button" role="tab" id="t-budget" aria-controls="chat" aria-selected="false" tabindex="-1">Budgets</button>
@@ -309,6 +326,7 @@ a.logo svg{height:.74em;width:auto}
       </div>
     </div>
   </section>
+</section>
 </main>
 
 

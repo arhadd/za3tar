@@ -119,11 +119,8 @@ h1{font-size:clamp(30px,min(3.6vw,6vh),54px);font-weight:800;font-stretch:88%;le
   .top{align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.reveal{transition:none}.steps li.now .dot::after{animation:none}}
-
-/* the mark is the Z of the wordmark: cap height, on the baseline, tight to "a3tar" */
-a.logo{align-items:baseline;gap:.04em}
-a.logo svg{height:.74em;width:auto}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="page">
@@ -131,7 +128,7 @@ a.logo svg{height:.74em;width:auto}
 <main>
   <div class="top">
     <div>
-      <h1>How the work moves</h1>
+      <h1 class="rise">How the work moves</h1>
       <p class="intro">A note comes in. The agent works out what it means, does what it can, and asks you for the rest.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Pick a company"></div>
@@ -149,7 +146,7 @@ a.logo svg{height:.74em;width:auto}
 
   <div class="bottom">
     <span class="note">Made-up companies. Nothing is sent.</span>
-    <span class="links"><a class="btn" href="/start/">Do a readiness assessment →</a><a class="ul" href="/app/">Open the full za3tar app →</a></span>
+    <span class="links"><a class="btn" href="/start/">Do a readiness assessment <span class="arr">→</span></a><a class="ul" href="/app/">Open the full za3tar app →</a></span>
   </div>
 </main>
 </div>

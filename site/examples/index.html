@@ -65,11 +65,8 @@ h1{font-size:clamp(36px,min(4.4vw,8vh),64px);font-weight:800;font-stretch:88%;le
   .loop li{grid-template-columns:84px minmax(0,1fr)}
   .foot a:first-child{margin-left:0}
 }
-
-/* the mark is the Z of the wordmark: cap height, on the baseline, tight to "a3tar" */
-a.logo{align-items:baseline;gap:.04em}
-a.logo svg{height:.74em;width:auto}
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="page">
@@ -78,10 +75,10 @@ a.logo svg{height:.74em;width:auto}
 <main>
 <header>
   <div>
-    <h1>Two companies that run on it.</h1>
-    <p class="lede">We run our own projects this way first, then set it up for others. Here is one of each, stage by stage.</p>
+    <h1 class="rise">Two companies that run on it.</h1>
+    <p class="lede rise2">We run our own projects this way first, then set it up for others. Here is one of each, stage by stage.</p>
   </div>
-  <a class="btn" href="/start/">Do a readiness assessment →</a>
+  <a class="btn" href="/start/">Do a readiness assessment <span class="arr">→</span></a>
 </header>
 
 <section class="cases" aria-label="Case studies">
@@ -106,7 +103,7 @@ a.logo svg{height:.74em;width:auto}
 </section>
 </main>
 
-<footer class="foot mono"><span>za3tar · Dubai</span><span><a href="/">Home</a><a href="/llms.txt">llms.txt</a></span></footer>
+<footer class="foot mono"><span>za3tar · Dubai</span><span><a href="/start/">Readiness assessment →</a><a href="/llms.txt">llms.txt</a></span></footer>
 </div>
 </body>
 </html>
