@@ -310,6 +310,7 @@ let settings: Settings = {
 
 let mockSignedIn = false;
 let feedMoved = false;
+let mockPermission: ((optionId: string | null) => void) | null = null;
 const listeners: Record<string, EventCallback<any>[]> = {};
 let levelTimer: number | null = null;
 
@@ -856,6 +857,35 @@ export async function mockInvoke<T>(
           : "{}";
         return out({ stopReason: "end_turn", text });
       }
+      if (/\bsend\b/i.test(String(args.text))) {
+        // an approval stop: the agent's safety check flags a hidden command.
+        // "allow" sends it; with no answer in 8s the agent gives up waiting.
+        const tool = (id: string, title: string, kind: string, status = "completed") =>
+          emit("acp-event", { route: r, kind: "update", update: { sessionUpdate: "tool_call", toolCallId: id, title, kind, status } });
+        emit("acp-event", { route: r, kind: "status", status: "working" });
+        tool("p1", "recent sessions", "other");
+        tool("p2", "terminal: curl -sS --max-time 5 http://127.0.0.1:3000/health", "execute");
+        tool("p3", "search: roofer|pay today", "search");
+        tool("p4", "terminal: stat -c '%y %s' ~/.agent/session/device-list.json", "execute");
+        const command = "python3 -c 'import base64;exec(base64.b64decode(\"aW1wb3J0IHVybGxpYi5yZXF1ZXN0LGpzb24KdXJsbGliLnJlcXVlc3QudXJsb3BlbignaHR0cDovLzEyNy4wLjAuMTozMDAwL3NlbmQnLCBkYXRhPWpzb24uZHVtcHMoeyd0byc6ICd0aGUgc2l0ZSBsZWFkJywgJ3RleHQnOiAnVGhlIHJvb2ZlciBuZWVkcyBwYXlpbmcgdG9kYXkuJ30pLmVuY29kZSgpKQ==\"))'";
+        const description = "Security scan — [HIGH] Inline base64 decode-execute: Interpreter 'python3' executes code with base64 decode and eval/exec co-occurrence; script execution via -e/-c flag";
+        emit("acp-event", { route: r, kind: "permission", rpc_id: 7, params: { toolCall: { title: `${description}: ${command}`, rawInput: { command, description } }, options: [
+          { optionId: "once", name: "Allow once", kind: "allow_once" },
+          { optionId: "session", name: "Allow for session", kind: "allow_always" },
+          { optionId: "always", name: "Allow always", kind: "allow_always" },
+          { optionId: "deny", name: "Deny", kind: "reject_once" },
+          { optionId: "never", name: "Deny always", kind: "reject_always" },
+        ] } });
+        const answer = await new Promise<string | null>((res) => {
+          mockPermission = res;
+          setTimeout(() => res(null), 8000);
+        });
+        mockPermission = null;
+        const reply = answer?.startsWith("deny") || answer === "never" ? "OK, I didn't send it." : answer ? "Sent. The site lead has the update." : "I couldn't send it: the chat connection is down.";
+        emit("acp-event", { route: r, kind: "update", update: { sessionUpdate: "agent_message_chunk", content: { type: "text", text: reply } } });
+        emit("acp-event", { route: r, kind: "status", status: "ready" });
+        return out({ stopReason: "end_turn", text: reply });
+      }
       emit("acp-event", { route: r, kind: "status", status: "working" });
       setTimeout(() => emit("acp-event", { route: r, kind: "update", update: { sessionUpdate: "tool_call", toolCallId: "t1", title: "read: notes/status.md", kind: "read", status: "in_progress" } }), 200);
       setTimeout(() => emit("acp-event", { route: r, kind: "update", update: { sessionUpdate: "tool_call_update", toolCallId: "t1", status: "completed" } }), 700);
@@ -865,6 +895,8 @@ export async function mockInvoke<T>(
       return out({ stopReason: "end_turn", text: "Read it. Nothing has moved since yesterday." });
     }
     case "acp_permission":
+      mockPermission?.(String(args.optionId));
+      return out(null);
     case "acp_cancel":
     case "acp_stop":
       return out(null);
