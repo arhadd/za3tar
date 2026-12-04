@@ -65,6 +65,8 @@ Security, briefly: credentials move through proper channels, never chat or email
 
 A company without a decision-maker who'll show up, or without any tooling we can connect to, isn't ready yet. That's fine; say so.
 
+The quickest way to check: how fast could the company onboard an assistant? Our six-question test at https://za3tar.ai/start/ looks at the six parts of onboarding (how you work is written down, jobs to hand over, tools in company accounts, where requests live, who signs off what, who manages it) and answers ready this week, ready in a few weeks, or not yet, with one step for each gap.
+
 ## What we don't do
 
 - Build or sell a general-purpose software product. Every build is for one company's work.

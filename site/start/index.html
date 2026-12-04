@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Is your company ready for its next hire? · za3tar</title>
-<meta name="description" content="Your next hire should be an assistant. Six quick questions on how ready your company is, and a straight answer: ready to hire, a bit of work first, or not yet.">
-<meta property="og:title" content="Is your company ready for its next hire? · za3tar">
-<meta property="og:description" content="Your next hire should be an assistant. Six questions, one minute: how ready is your company?">
+<title>How fast could you onboard an assistant? · za3tar</title>
+<meta name="description" content="The real test of whether your company is ready for what’s next: how fast could you onboard an assistant? Six questions, one minute, and an honest answer with a step for every gap.">
+<meta property="og:title" content="How fast could you onboard an assistant? · za3tar">
+<meta property="og:description" content="The real test of whether your company is ready for what’s next. Six questions, one minute.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://za3tar.ai/start/">
 <meta property="og:image" content="https://za3tar.ai/og.png">
@@ -70,8 +70,15 @@ h1:focus{outline:none}
 .opts input:checked+span::before{border-color:var(--thyme);background:var(--thyme);box-shadow:inset 0 0 0 3px var(--ink)}
 .opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 /* the answer */
-.score{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(10px,1.8vh,16px);font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--thyme)}
-.score.low{background:none;border:1.5px solid var(--ink-18);color:var(--ink-66)}
+/* six parts of onboarding, each full, half or empty: the thing worth keeping */
+.parts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:clamp(12px,2.2vh,20px)}
+.parts div{font-size:12px;font-weight:600;line-height:1.2;color:var(--ink-66)}
+.parts i{display:block;height:8px;margin-bottom:6px;border-radius:2px;background:var(--ink-08);overflow:hidden}
+.parts i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink)}
+.also{margin-top:10px}
+.ul{background:none;border:0;padding:0;font-size:14.5px;font-weight:600;border-bottom:1.5px solid var(--ink-18);cursor:pointer}
+.ul:hover{border-bottom-color:var(--ink)}
+.ok{flex-basis:100%;font-size:14px;font-weight:600;color:var(--olive)}
 .gaps{margin-top:clamp(10px,2vh,18px);background:var(--card);border:1px solid var(--ink-18);border-radius:14px;padding:12px 16px}
 .gaps ul{list-style:none;padding:0;margin-top:6px;display:grid;gap:6px;font-size:clamp(14.5px,min(1.25vw,2.2vh),16px);line-height:1.35}
 .gaps li{display:grid;grid-template-columns:14px 1fr;gap:8px;align-items:baseline}
@@ -112,53 +119,55 @@ input::placeholder{color:rgba(11,23,16,.4)}
 </svg></a>
 <form id="fit" novalidate>
   <section class="step on" data-step="0" aria-labelledby="q0">
-    <p class="hire"><b>Your next hire should be an assistant.</b> It learns your company like anyone new. Six questions to see how ready you are.</p>
+    <p class="hire"><b>How fast could you onboard an assistant?</b> That’s the real test of whether your company is ready for what’s next. Answer for how things are today.</p>
     <span class="label">1 of 6 · takes a minute</span>
-    <h1 id="q0" tabindex="-1">Does your team use AI at work?</h1>
-    <p class="hint">Claude, ChatGPT, Gemini, anything like that.</p>
-    <fieldset class="opts" aria-labelledby="q0"><label><input type="radio" name="use" value="0"><span>Not really</span></label><label><input type="radio" name="use" value="1"><span>A few of us do</span></label><label><input type="radio" name="use" value="2"><span>Most of us, every day</span></label></fieldset>
+    <h1 id="q0" tabindex="-1">Is how you work written down?</h1>
+    <p class="hint">How you price, brief, run and sign off a project.</p>
+    <fieldset class="opts" aria-labelledby="q0"><label><input type="radio" name="how" value="0"><span>It lives in people’s heads</span></label><label><input type="radio" name="how" value="1"><span>Some of it, scattered</span></label><label><input type="radio" name="how" value="2"><span>Yes, someone new could follow it</span></label></fieldset>
   </section>
 
   <section class="step" data-step="1" aria-labelledby="q1">
     <span class="label">2 of 6</span>
-    <h1 id="q1" tabindex="-1">Who pays for it?</h1>
-    <fieldset class="opts" aria-labelledby="q1"><label><input type="radio" name="pays" value="0"><span>Nobody. We use the free ones</span></label><label><input type="radio" name="pays" value="1"><span>People pay for their own</span></label><label><input type="radio" name="pays" value="2"><span>The company pays</span></label></fieldset>
+    <h1 id="q1" tabindex="-1">Could you name three jobs to hand over tomorrow?</h1>
+    <p class="hint">Jobs that come back every week, like “send the Monday report”.</p>
+    <fieldset class="opts" aria-labelledby="q1"><label><input type="radio" name="jobs" value="0"><span>Not really</span></label><label><input type="radio" name="jobs" value="1"><span>Roughly</span></label><label><input type="radio" name="jobs" value="2"><span>Yes, with what “done” looks like</span></label></fieldset>
   </section>
 
   <section class="step" data-step="2" aria-labelledby="q2">
     <span class="label">3 of 6</span>
-    <h1 id="q2" tabindex="-1">Is the person in charge on board?</h1>
-    <p class="hint">Whoever runs the company or the team. That might be you.</p>
-    <fieldset class="opts" aria-labelledby="q2"><label><input type="radio" name="lead" value="0"><span>Not yet</span></label><label><input type="radio" name="lead" value="1"><span>Curious, not committed</span></label><label><input type="radio" name="lead" value="2"><span>Yes, fully</span></label></fieldset>
+    <h1 id="q2" tabindex="-1">Are your tools in company accounts?</h1>
+    <p class="hint">Your sheets, drive, email and chat, with access you can grant without sharing a password.</p>
+    <fieldset class="opts" aria-labelledby="q2"><label><input type="radio" name="access" value="0"><span>Mostly personal accounts</span></label><label><input type="radio" name="access" value="1"><span>A mix</span></label><label><input type="radio" name="access" value="2"><span>Yes, company accounts and shared folders</span></label></fieldset>
   </section>
 
   <section class="step" data-step="3" aria-labelledby="q3">
     <span class="label">4 of 6</span>
-    <h1 id="q3" tabindex="-1">Do you know what you would do with it?</h1>
-    <p class="hint">For example, “send the Monday report every week”.</p>
-    <fieldset class="opts" aria-labelledby="q3"><label><input type="radio" name="work" value="0"><span>Not yet</span></label><label><input type="radio" name="work" value="1"><span>Roughly</span></label><label><input type="radio" name="work" value="2"><span>Yes, I have a list</span></label></fieldset>
+    <h1 id="q3" tabindex="-1">Where do requests and updates live?</h1>
+    <p class="hint">The messages that start work and the ones that say where it stands.</p>
+    <fieldset class="opts" aria-labelledby="q3"><label><input type="radio" name="where" value="0"><span>Scattered DMs and calls</span></label><label><input type="radio" name="where" value="1"><span>A few group chats</span></label><label><input type="radio" name="where" value="2"><span>Shared channels or tools everyone can see</span></label></fieldset>
   </section>
 
   <section class="step" data-step="4" aria-labelledby="q4">
     <span class="label">5 of 6</span>
-    <h1 id="q4" tabindex="-1">Is how you work written down?</h1>
-    <p class="hint">How you price, brief and sign off. The assistant learns from what is written, like anyone new.</p>
-    <fieldset class="opts" aria-labelledby="q4"><label><input type="radio" name="tools" value="0"><span>It lives in people’s heads</span></label><label><input type="radio" name="tools" value="1"><span>Some of it, all over the place</span></label><label><input type="radio" name="tools" value="2"><span>Yes, in docs, sheets or our tools</span></label></fieldset>
+    <h1 id="q4" tabindex="-1">Is it clear who signs off what?</h1>
+    <p class="hint">Quotes, payments, anything that goes to a client.</p>
+    <fieldset class="opts" aria-labelledby="q4"><label><input type="radio" name="yes" value="0"><span>It depends who’s around</span></label><label><input type="radio" name="yes" value="1"><span>Mostly, but it lives with one person</span></label><label><input type="radio" name="yes" value="2"><span>Yes, it’s written down</span></label></fieldset>
   </section>
 
   <section class="step" data-step="5" aria-labelledby="q5">
     <span class="label">6 of 6</span>
-    <h1 id="q5" tabindex="-1">Can someone on your team own this?</h1>
-    <p class="hint">It takes a bit of your team’s time in the first month.</p>
-    <fieldset class="opts" aria-labelledby="q5"><label><input type="radio" name="time" value="0"><span>No one has time</span></label><label><input type="radio" name="time" value="1"><span>Someone, now and then</span></label><label><input type="radio" name="time" value="2"><span>Yes, a few hours a week</span></label></fieldset>
+    <h1 id="q5" tabindex="-1">Who would manage it?</h1>
+    <p class="hint">A few hours a week in the first month, like any new hire.</p>
+    <fieldset class="opts" aria-labelledby="q5"><label><input type="radio" name="manager" value="0"><span>No one has time</span></label><label><input type="radio" name="manager" value="1"><span>Someone, now and then</span></label><label><input type="radio" name="manager" value="2"><span>Yes, a named person</span></label></fieldset>
   </section>
 
   <section class="step" data-step="6" aria-labelledby="q6">
-    <span class="label">Our answer</span>
+    <span class="label">Your answer</span>
     <h1 id="q6" tabindex="-1" aria-live="polite"></h1>
     <p class="hint" id="why"></p>
-    <span class="score" id="score"></span>
+    <div class="parts" id="parts" role="img"></div>
     <div class="gaps" id="gaps" hidden><span class="label" id="gapshead"></span><ul id="gaplist"></ul></div>
+    <p class="also" id="also" hidden><button type="button" class="ul" id="onward">Send them to us anyway →</button></p>
   </section>
 
   <section class="step" data-step="7" aria-labelledby="q7">
@@ -188,27 +197,28 @@ input::placeholder{color:rgba(11,23,16,.4)}
 </div>
 
 <script>
-/* six questions, each worth 0 to 2, then a straight answer both ways. The answers become one WhatsApp message and are kept nowhere else. */
+/* six questions, one per part of onboarding, each worth 0 to 2. The answer is how soon you could onboard an assistant, with one step per gap.
+   The answers become one WhatsApp message, or a list you keep, and are stored nowhere else. */
 (function(){
   var form=document.getElementById('fit');if(!form)return;
-  var Q=[{"n": "use", "short": "Uses AI", "opts": ["Not really", "A few of us do", "Most of us, every day"], "gap": "Get your team using AI every day."}, {"n": "pays", "short": "Who pays", "opts": ["Nobody. We use the free ones", "People pay for their own", "The company pays"], "gap": "Pay for AI accounts for the people who use it."}, {"n": "lead", "short": "Person in charge", "opts": ["Not yet", "Curious, not committed", "Yes, fully"], "gap": "Get the person in charge on board."}, {"n": "work", "short": "Knows what to do with it", "opts": ["Not yet", "Roughly", "Yes, I have a list"], "gap": "Write down three jobs that come back every week."}, {"n": "tools", "short": "Written down", "opts": ["It lives in people’s heads", "Some of it, all over the place", "Yes, in docs, sheets or our tools"], "gap": "Write down how your team works: how you price, brief and sign off."}, {"n": "time", "short": "Someone to own it", "opts": ["No one has time", "Someone, now and then", "Yes, a few hours a week"], "gap": "Pick one person to own this for a few hours a week."}];
+  var Q=[{"n": "how", "short": "How you work", "opts": ["It lives in people’s heads", "Some of it, scattered", "Yes, someone new could follow it"], "gap": "Write down how one project runs, from brief to wrap report. Start with the kind you do most."}, {"n": "jobs", "short": "Jobs", "opts": ["Not really", "Roughly", "Yes, with what “done” looks like"], "gap": "List three jobs that come back every week, and what done looks like for each."}, {"n": "access", "short": "Access", "opts": ["Mostly personal accounts", "A mix", "Yes, company accounts and shared folders"], "gap": "Move the files your projects run on into shared company folders."}, {"n": "where", "short": "Where", "opts": ["Scattered DMs and calls", "A few group chats", "Shared channels or tools everyone can see"], "gap": "Give each project one shared group or channel, and keep its work there."}, {"n": "yes", "short": "The yes", "opts": ["It depends who’s around", "Mostly, but it lives with one person", "Yes, it’s written down"], "gap": "Write down who signs off quotes, payments and client emails, and up to what."}, {"n": "manager", "short": "Manager", "opts": ["No one has time", "Someone, now and then", "Yes, a named person"], "gap": "Pick one person to own it for a few hours a week."}];
   var steps=[].slice.call(form.querySelectorAll('.step')),bars=[].slice.call(document.querySelectorAll('.prog i')),
       zed=document.getElementById('zed'),back=document.getElementById('back'),next=document.getElementById('next'),err=document.getElementById('err'),
       WA='https://wa.me/962798885558?text=',RESULT=Q.length,LAST=steps.length-1,cur=0;
   function val(n){var el=form.elements[n];return el&&typeof el.value==='string'?el.value.trim().replace(/\s+/g,' '):''}
   function ans(n){var c=form.querySelector('input[name="'+n+'"]:checked');return c?+c.value:-1}
-  /* under half marks we say not yet; a full or near-full card means talk; in between, yes with something to settle */
+  /* 10 or more of 12: this week; 6 to 9: a few weeks; under 6: not yet. Bands, not day counts, so we never invent a number */
   function verdict(){
     var total=0,gaps=[];
     Q.forEach(function(q){var a=ans(q.n);total+=a;if(a<2)gaps.push({a:a,t:q.gap})});
     gaps.sort(function(x,y){return x.a-y.a});
-    var v=total>=9?{k:'yes',h:'Ready to hire.',w:'Your team already uses AI, you know what you want it to do, and how you work is written down. We connect it and hand it over.',g:'Worth doing as we start'}
-      :total>=6?{k:'maybe',h:'A bit of work first.',w:'You are close. Sort these out and your new assistant starts much faster.',g:'Do these first'}
-      :{k:'no',h:'Not yet.',w:'It is too early for this hire. Start with these. You don’t need us for any of it.',g:'Start here'};
+    var v=total>=10?{k:'yes',h:'Ready this week.',w:'You could hand over real work within days. Most of what a new hire needs is already in place.',g:'Worth doing as it starts'}
+      :total>=6?{k:'maybe',h:'Ready in a few weeks.',w:'Close. Fix these first and onboarding goes quickly.',g:'Do these first'}
+      :{k:'no',h:'Not yet, and that’s useful to know.',w:'Most of this is worth doing with or without an assistant. You don’t need us for any of it.',g:'Start here'};
     v.total=total;v.gaps=gaps.slice(0,3).map(function(g){return g.t});return v;
   }
   function message(){
-    var v=verdict(),lines=['Hi za3tar, I took the assessment.','','Result: '+v.h+' ('+v.total+' of '+Q.length*2+')'];
+    var v=verdict(),lines=['Hi za3tar, I took the onboarding test.','','Result: '+v.h+' ('+v.total+' of '+Q.length*2+')'];
     Q.forEach(function(q){lines.push(q.short+': '+q.opts[ans(q.n)])});
     if(val('first'))lines.push('First job: '+val('first'));
     lines.push('Company: '+val('company'));
@@ -219,26 +229,30 @@ input::placeholder{color:rgba(11,23,16,.4)}
     var v=verdict();
     document.getElementById('q6').textContent=v.h;
     document.getElementById('why').textContent=v.w;
-    var sc=document.getElementById('score');sc.textContent=v.total+' of '+Q.length*2;sc.className='score'+(v.k==='no'?' low':'');
+    var parts=document.getElementById('parts');parts.textContent='';
+    Q.forEach(function(q){var d=document.createElement('div'),i=document.createElement('i');i.style.setProperty('--w',ans(q.n)*50+'%');d.appendChild(i);d.appendChild(document.createTextNode(q.short));parts.appendChild(d)});
+    parts.setAttribute('aria-label',Q.map(function(q){return q.short+': '+['not yet','partly','in place'][ans(q.n)]}).join(', ')+'. '+v.total+' of '+Q.length*2+'.');
+    document.getElementById('also').hidden=v.k!=='no';
     var box=document.getElementById('gaps'),list=document.getElementById('gaplist');
     box.hidden=!v.gaps.length;document.getElementById('gapshead').textContent=v.g;list.textContent='';
     v.gaps.forEach(function(t){var li=document.createElement('li');li.appendChild(document.createElement('span')).textContent=t;list.appendChild(li)});
     return v;
   }
   function show(k,focus){
-    cur=k;err.textContent='';
+    cur=k;err.textContent='';err.className='err';
     var v=k===RESULT?paint():null;
     steps.forEach(function(s,j){s.classList.toggle('on',j===k)});
     bars.forEach(function(b,j){b.classList.toggle('on',j<=k)});
     back.hidden=k===0;
     zed.classList.toggle('q',k<RESULT);if(v)zed.setAttribute('data-v',v.k);else zed.removeAttribute('data-v');
     if(focus){zed.classList.remove('nod');void zed.offsetWidth;zed.classList.add('nod')}
-    next.textContent=k===LAST?'Send on WhatsApp →':k===RESULT?(v.k==='no'?'Send them anyway →':'Send my answers →'):'Next';
+    next.textContent=k===LAST?'Send on WhatsApp →':k===RESULT?(v.k==='yes'?'Talk to us on WhatsApp →':v.k==='maybe'?'Send us your answers →':'Keep these steps →'):'Next';
     if(focus){var f=k>=RESULT?steps[k].querySelector(k===LAST?'input':'h1'):(steps[k].querySelector('input:checked')||steps[k].querySelector('h1'));if(f)f.focus({preventScroll:true});window.scrollTo(0,0)}
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(cur<RESULT&&ans(Q[cur].n)<0){err.textContent='Pick one to go on.';return}
+    if(cur===RESULT&&verdict().k==='no'){keep();return}
     if(cur===LAST){
       if(!val('company')||!val('who')){err.textContent='Add your company and your name.';form.elements[val('company')?'who':'company'].focus();return}
       window.open(WA+encodeURIComponent(message()),'_blank','noopener');return;
@@ -246,6 +260,14 @@ input::placeholder{color:rgba(11,23,16,.4)}
     show(cur+1,true);
   });
   back.addEventListener('click',function(){if(cur>0)show(cur-1,true)});
+  document.getElementById('onward').addEventListener('click',function(){show(LAST,true)});
+  function keep(){
+    var v=verdict(),t='How fast could we onboard an assistant? '+v.h+'\n\n'+v.gaps.map(function(g,j){return (j+1)+'. '+g}).join('\n')+'\n\nza3tar.ai/start';
+    function done(m){err.className='ok';err.textContent=m}
+    if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){done('Copied. Paste them anywhere.')},function(){done('Select and copy the steps above.')});
+    else done('Select and copy the steps above.');
+  }
   form.addEventListener('input',function(){err.textContent=''});
   /* a tap or click on an answer is the whole answer, so move on; the keyboard uses Next */
   form.addEventListener('click',function(e){
