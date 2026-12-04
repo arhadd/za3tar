@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Should we work together? · za3tar</title>
-<meta name="description" content="Six quick questions about how your team uses AI today. You get a straight answer: yes, maybe, or not yet.">
-<meta property="og:title" content="Should we work together? · za3tar">
-<meta property="og:description" content="Six quick questions. A straight answer: yes, maybe, or not yet.">
+<title>Is your company ready for its next hire? · za3tar</title>
+<meta name="description" content="Your next hire should be an assistant. Six quick questions on how ready your company is, and a straight answer: ready to hire, a bit of work first, or not yet.">
+<meta property="og:title" content="Is your company ready for its next hire? · za3tar">
+<meta property="og:description" content="Your next hire should be an assistant. Six questions, one minute: how ready is your company?">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://za3tar.ai/start/">
 <meta property="og:image" content="https://za3tar.ai/og.png">
@@ -56,6 +56,8 @@ main{width:100%;max-width:672px;margin:0 auto;padding:clamp(0px,1.6vh,28px) 0 cl
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 h1{margin-top:8px;font-size:clamp(26px,min(3.6vw,5.6vh),40px);font-weight:800;font-stretch:90%;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
 h1:focus{outline:none}
+.hire{max-width:46ch;margin-bottom:clamp(14px,2.8vh,28px);padding-bottom:clamp(12px,2.4vh,22px);border-bottom:1px solid var(--ink-18);font-size:clamp(16px,min(1.5vw,2.6vh),19px);line-height:1.4;color:var(--olive);text-wrap:pretty}
+.hire b{display:block;margin-bottom:2px;color:var(--ink);font-weight:700}
 .hint{margin-top:clamp(6px,1.2vh,12px);font-size:clamp(15px,min(1.4vw,2.4vh),17.5px);line-height:1.4;color:var(--olive);max-width:54ch;text-wrap:pretty}
 /* answers are real radios, drawn as rows; a tap is the whole answer */
 .opts{border:0;padding:0;margin-top:clamp(12px,2.4vh,24px);display:grid;gap:clamp(6px,1.2vh,10px)}
@@ -93,11 +95,13 @@ input::placeholder{color:rgba(11,23,16,.4)}
 .prog i.on{background:var(--ink)}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.zed .eye,.zed.nod svg,.zed[data-v="yes"].nod svg{animation:none}.zed .pupil,.zed .leaf{transition:none}.step.on{animation:none}.btn,.opts span,.opts span::before,.prog i{transition:none}}
+
 </style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <div class="page">
-<header class="bar"><span class="label">Should we work together?</span><a class="out" href="/">back to the site</a></header>
+<nav><a class="logo" aria-label="za3tar" href="/"><svg viewBox="56 14 134 134" width="20" height="20" aria-hidden="true"><defs><clipPath id="zt"><path d="M0 0H190V14C147.2 88 102 128 56 148L0 200Z"/></clipPath><clipPath id="zb"><path d="M56 148C150 140 195.4 96 190 14H200V200H56Z"/></clipPath></defs><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/><rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle cx="126" cy="36" r="5" fill="#0B1710"/></svg><span>a3tar</span></a><span class="navlinks"><a href="/examples/">examples</a><a href="/method/">approach</a><a href="/open-source/">app</a></span></nav>
 
 <main>
 <a class="zed q" id="zed" href="/" aria-label="za3tar, back to the site"><svg viewBox="56 14 134 134" aria-hidden="true"><defs><clipPath id="zt"><path d="M0 0H190V14C147.2 88 102 128 56 148L0 200Z"/></clipPath><clipPath id="zb"><path d="M56 148C150 140 195.4 96 190 14H200V200H56Z"/></clipPath></defs>
@@ -105,9 +109,10 @@ input::placeholder{color:rgba(11,23,16,.4)}
   <rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/>
   <path class="leaf" d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/>
   <g class="eye"><circle cx="126" cy="36" r="12" fill="#F2EEE2"/><circle class="pupil" cx="126" cy="36" r="5.5" fill="#0B1710"/></g>
-</svg><span>za3tar</span></a>
+</svg></a>
 <form id="fit" novalidate>
   <section class="step on" data-step="0" aria-labelledby="q0">
+    <p class="hire"><b>Your next hire should be an assistant.</b> It learns your company like anyone new. Six questions to see how ready you are.</p>
     <span class="label">1 of 6 · takes a minute</span>
     <h1 id="q0" tabindex="-1">Does your team use AI at work?</h1>
     <p class="hint">Claude, ChatGPT, Gemini, anything like that.</p>
@@ -136,9 +141,9 @@ input::placeholder{color:rgba(11,23,16,.4)}
 
   <section class="step" data-step="4" aria-labelledby="q4">
     <span class="label">5 of 6</span>
-    <h1 id="q4" tabindex="-1">Where is that work now?</h1>
-    <p class="hint">The assistant works inside your tools.</p>
-    <fieldset class="opts" aria-labelledby="q4"><label><input type="radio" name="tools" value="0"><span>In people’s heads</span></label><label><input type="radio" name="tools" value="1"><span>All over the place</span></label><label><input type="radio" name="tools" value="2"><span>In tools, like sheets, email or a CRM</span></label></fieldset>
+    <h1 id="q4" tabindex="-1">Is how you work written down?</h1>
+    <p class="hint">How you price, brief and sign off. The assistant learns from what is written, like anyone new.</p>
+    <fieldset class="opts" aria-labelledby="q4"><label><input type="radio" name="tools" value="0"><span>It lives in people’s heads</span></label><label><input type="radio" name="tools" value="1"><span>Some of it, all over the place</span></label><label><input type="radio" name="tools" value="2"><span>Yes, in docs, sheets or our tools</span></label></fieldset>
   </section>
 
   <section class="step" data-step="5" aria-labelledby="q5">
@@ -186,7 +191,7 @@ input::placeholder{color:rgba(11,23,16,.4)}
 /* six questions, each worth 0 to 2, then a straight answer both ways. The answers become one WhatsApp message and are kept nowhere else. */
 (function(){
   var form=document.getElementById('fit');if(!form)return;
-  var Q=[{"n": "use", "short": "Uses AI", "opts": ["Not really", "A few of us do", "Most of us, every day"], "gap": "Get your team using AI every day."}, {"n": "pays", "short": "Who pays", "opts": ["Nobody. We use the free ones", "People pay for their own", "The company pays"], "gap": "Pay for AI accounts for the people who use it."}, {"n": "lead", "short": "Person in charge", "opts": ["Not yet", "Curious, not committed", "Yes, fully"], "gap": "Get the person in charge on board."}, {"n": "work", "short": "Knows what to do with it", "opts": ["Not yet", "Roughly", "Yes, I have a list"], "gap": "Write down three jobs that come back every week."}, {"n": "tools", "short": "Where the work is", "opts": ["In people’s heads", "All over the place", "In tools, like sheets, email or a CRM"], "gap": "Put that work in a tool, like a sheet or a CRM."}, {"n": "time", "short": "Someone to own it", "opts": ["No one has time", "Someone, now and then", "Yes, a few hours a week"], "gap": "Pick one person to own this for a few hours a week."}];
+  var Q=[{"n": "use", "short": "Uses AI", "opts": ["Not really", "A few of us do", "Most of us, every day"], "gap": "Get your team using AI every day."}, {"n": "pays", "short": "Who pays", "opts": ["Nobody. We use the free ones", "People pay for their own", "The company pays"], "gap": "Pay for AI accounts for the people who use it."}, {"n": "lead", "short": "Person in charge", "opts": ["Not yet", "Curious, not committed", "Yes, fully"], "gap": "Get the person in charge on board."}, {"n": "work", "short": "Knows what to do with it", "opts": ["Not yet", "Roughly", "Yes, I have a list"], "gap": "Write down three jobs that come back every week."}, {"n": "tools", "short": "Written down", "opts": ["It lives in people’s heads", "Some of it, all over the place", "Yes, in docs, sheets or our tools"], "gap": "Write down how your team works: how you price, brief and sign off."}, {"n": "time", "short": "Someone to own it", "opts": ["No one has time", "Someone, now and then", "Yes, a few hours a week"], "gap": "Pick one person to own this for a few hours a week."}];
   var steps=[].slice.call(form.querySelectorAll('.step')),bars=[].slice.call(document.querySelectorAll('.prog i')),
       zed=document.getElementById('zed'),back=document.getElementById('back'),next=document.getElementById('next'),err=document.getElementById('err'),
       WA='https://wa.me/962798885558?text=',RESULT=Q.length,LAST=steps.length-1,cur=0;
@@ -197,9 +202,9 @@ input::placeholder{color:rgba(11,23,16,.4)}
     var total=0,gaps=[];
     Q.forEach(function(q){var a=ans(q.n);total+=a;if(a<2)gaps.push({a:a,t:q.gap})});
     gaps.sort(function(x,y){return x.a-y.a});
-    var v=total>=9?{k:'yes',h:'Yes. Let’s talk.',w:'Your team already uses AI and you know what you want it to do. You are ready for a setup.',g:'Worth doing as we start'}
-      :total>=6?{k:'maybe',h:'Maybe. A few things first.',w:'You are close. Sort these out and a setup will work much better.',g:'Do these first'}
-      :{k:'no',h:'Not yet.',w:'A setup would be too early for your team right now. Start with these. You don’t need us for any of it.',g:'Start here'};
+    var v=total>=9?{k:'yes',h:'Ready to hire.',w:'Your team already uses AI, you know what you want it to do, and how you work is written down. We connect it and hand it over.',g:'Worth doing as we start'}
+      :total>=6?{k:'maybe',h:'A bit of work first.',w:'You are close. Sort these out and your new assistant starts much faster.',g:'Do these first'}
+      :{k:'no',h:'Not yet.',w:'It is too early for this hire. Start with these. You don’t need us for any of it.',g:'Start here'};
     v.total=total;v.gaps=gaps.slice(0,3).map(function(g){return g.t});return v;
   }
   function message(){

@@ -1,0 +1,44 @@
+/* Shared by every linked page (home, examples, thesis, how, app, assessment).
+   Each page keeps its own layout; this file only makes the pieces they share look the same:
+   the nav and wordmark, buttons, the eyebrow pill, the footer and the entrance motion.
+   Loaded after each page's own <style>, so it wins where they differ. */
+
+/* nav: one height, one wordmark size, everywhere */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:clamp(52px,8vh,68px)}
+/* the mark is the Z of the wordmark: cap height, on the baseline, tight to "a3tar" */
+a.logo{display:flex;align-items:baseline;gap:.04em;font-weight:700;font-stretch:78%;font-size:26px;letter-spacing:-.015em;line-height:1}
+a.logo svg{height:.74em;width:auto;flex:none}
+.navlinks{display:flex;gap:clamp(18px,2.4vw,32px);font-weight:600;font-size:16px}
+.navlinks a{border-bottom:1.5px solid transparent;padding-bottom:1px}
+.navlinks a:hover,.navlinks a[aria-current]{border-bottom-color:var(--ink)}
+
+/* buttons: one pill, one shadow, one hover */
+.btn{border-radius:999px;box-shadow:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn .arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.7,.1,1)}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* the label above a headline: plain mono caps, like the rest of the site */
+.eyebrow{display:block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-66)}
+
+/* the footer: the same line on every page */
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink-18)}
+.foot a{margin-left:22px;padding:4px 0}
+.foot a:hover{color:var(--ink)}
+
+/* entrance: a page's headline and its first lines rise in, once */
+.rise{animation:zrise .8s cubic-bezier(.2,.7,.1,1) both}
+.rise2{animation:zrise .8s .12s cubic-bezier(.2,.7,.1,1) both}
+
+@keyframes zrise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media(max-width:820px){
+  nav{height:60px}
+  a.logo{font-size:24px}
+  .navlinks{gap:14px;font-size:15px}
+  .foot a:first-child{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .rise,.rise2{animation:none}
+  .btn,.btn .arr{transition:none}
+}

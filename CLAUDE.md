@@ -20,7 +20,12 @@ Both are in `.claude/launch.json` (`za3tar-web`, `za3tar-site`).
   open it, click through the changed path, take screenshots at **375px wide
   and at laptop width**, and put them in the PR.
 - Every site page must fit **one screen** on a phone and on a laptop, with
-  no scrolling to reach the main button. Check it; don't assume it.
+  no scrolling to reach the main button. Check it; don't assume it. The
+  homepage is the exception: its first screen holds the line and the button,
+  and each section below it fits one screen on its own.
+- Shared pieces (nav, wordmark, buttons, eyebrow, footer, entrance motion)
+  live in `site/site.css`, loaded after each page's own styles. Change them
+  there, not per page.
 - App change: `npm run release:check` is the gate CI runs (versions, licence
   boundary, build, `cargo fmt`, `cargo clippy`, Rust tests, capture helper).
   Run it before opening a PR. CI runs it again on macOS.
