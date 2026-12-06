@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>za3tar — get your company ready for AI</title>
-<meta name="description" content="Get your company ready for AI. AI does the most in a company that’s ready for it. We get yours ready, then set it up with you, in the WhatsApp or Slack your team already uses.">
-<meta property="og:title" content="za3tar — get your company ready for AI">
-<meta property="og:description" content="Get your company ready for AI. AI does the most in a company that’s ready for it. We get yours ready, then set it up with you, in the WhatsApp or Slack your team already uses.">
+<title>za3tar — everything your company knows, one question away</title>
+<meta name="description" content="Everything your company knows, one question away. We make your projects, files, numbers and rules reachable from the chat your team already uses, for your people and for the assistants that do the work.">
+<meta property="og:title" content="za3tar — everything your company knows, one question away">
+<meta property="og:description" content="Everything your company knows, one question away. We make your projects, files, numbers and rules reachable from the chat your team already uses, for your people and for the assistants that do the work.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://za3tar.ai/">
 <meta property="og:image" content="https://za3tar.ai/og.png">
@@ -29,7 +29,7 @@
       "name": "za3tar",
       "url": "https://za3tar.ai/",
       "logo": "https://za3tar.ai/brand/mark.svg",
-      "description": "Your next hire should be an assistant. For companies that run on projects: it writes the proposals, chases the vendors and builds the wrap report, in the WhatsApp or Slack your team already uses, and asks before anything goes out. We run our own company this way and set others up to do the same.",
+      "description": "Everything your company knows, one question away. We make your projects, files, numbers and rules reachable from the chat your team already uses, for your people and for the assistants that do the work. For companies that run on projects. We run our own company this way and set others up to do the same.",
       "address": { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" },
       "areaServed": "Middle East",
       "knowsAbout": ["AI adoption", "AI agents", "workflow automation", "tool integration", "hands-on AI training"],
@@ -102,10 +102,26 @@ main{display:block}
 .example .showhead{justify-content:center;text-align:center;max-width:62ch;margin-left:auto;margin-right:auto}
 .example{padding:clamp(48px,8vh,96px) 0}
 
+/* the assistants built on it: pick one, read one message and what it did */
+.built{border-top:1px solid var(--ink-18);padding:clamp(48px,9vh,96px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--gap);align-items:center;scroll-margin-top:0}
+.built .eyebrow{margin-bottom:calc(var(--u)*2.5)}
+.crew{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:calc(var(--u)*3.5)}
+.crew>*{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 4px 10px;border:1px solid var(--ink-18);border-radius:16px;background:none;cursor:pointer;text-align:center;font-size:14px;line-height:1.2;transition:border-color .2s,background .2s}
+.crew>*:hover{border-color:var(--ink)}
+.crew img{width:54px;height:54px;object-fit:contain;margin-bottom:4px}
+.crew b{font-weight:700;font-stretch:92%}
+.crew small{font-size:12px;color:var(--ink-66)}
+.crew [aria-selected="true"]{border-color:var(--ink);background:var(--card)}
+.crew .yours{border-style:dashed;border-color:var(--ink-66)}
+.crew .yours>span{display:grid;place-items:center;width:54px;height:54px;margin-bottom:4px;border-radius:50%;border:1.5px dashed var(--ink-66);font-size:24px;font-weight:700;color:var(--ink-66)}
+.bchat .came q{min-height:0}
+.bchat .steps li{opacity:0;transition:opacity .35s}
+.bchat .steps li.on{opacity:1}
+.bnote{grid-column:1/-1;justify-self:end;margin-top:calc(var(--u)*-2);font-size:13px;color:var(--ink-66)}
 /* the pitch: one block, centred against the example beside it */
 /* the quiet first screen: one line, one button, the mark assembling beside it */
 .hero{position:relative;overflow-x:clip;min-height:calc(100vh - clamp(52px,8vh,68px));min-height:calc(100svh - clamp(52px,8vh,68px));display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:var(--gap);padding-bottom:calc(var(--u)*8)}
-.hero h1{margin-top:calc(var(--u)*3);font-size:clamp(48px,min(7.2vw,12vh),108px);font-weight:800;font-stretch:88%;letter-spacing:-.045em;line-height:.92}
+.hero h1{margin-top:calc(var(--u)*3);font-size:clamp(44px,min(5.4vw,9.6vh),84px);font-weight:800;font-stretch:88%;letter-spacing:-.045em;line-height:.92}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .hero h1 .ln>span{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.1,1) both}
 .hero h1 .ln:nth-child(2)>span{animation-delay:.09s}.hero h1 .ln:nth-child(3)>span{animation-delay:.18s}
@@ -233,6 +249,18 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
   .navlinks{gap:12px;font-size:15px}
   .logo{font-size:28px}
   .how{grid-template-columns:minmax(0,1fr);gap:32px;padding:56px 0}
+  .built{grid-template-columns:minmax(0,1fr);gap:16px;padding:36px 0 32px}
+  .built .lede>p{font-size:16px;margin-top:12px}
+  .built .eyebrow{margin-bottom:12px}
+  .bchat .cbody{gap:12px;padding:14px 16px}
+  .bchat .steps{gap:8px}
+  .bchat .steps li{align-items:center}
+  .bchat .steps .dot{grid-row:auto;margin-top:0}
+  .crew{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;scrollbar-width:none;margin:calc(var(--u)*2.5) calc(var(--pad) * -1) 0;padding:2px var(--pad)}
+  .crew::-webkit-scrollbar{display:none}
+  .crew>*{padding:10px 4px 8px}
+  .crew img,.crew .yours>span{width:42px;height:42px}
+  .bnote{justify-self:start;margin-top:-8px}
   .how .build{grid-template-columns:minmax(0,1fr)}
   .how .build li{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;align-items:start}
   .how .build svg{width:32px;height:32px}
@@ -242,7 +270,7 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
   .exhead{text-align:left;justify-self:start}
   .hero{grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 72px);padding:16px 0 72px;gap:0}
   .zwrap{display:none}
-  .hero h1{font-size:clamp(44px,13vw,64px)}
+  .hero h1{font-size:clamp(38px,11vw,56px)}
   .hbtn{padding:15px 24px}
   h2{font-size:clamp(30px,8.5vw,40px)}
   .lede>p{font-size:17px;max-width:none}
@@ -266,7 +294,7 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
 }
 @media(prefers-reduced-motion:reduce){
   .hero *,.down{animation:none!important}.bigz .pupil{transition:none}
-  .btn,.yes,.tab,.steps li,.ask,.act,.thumb.build [data-s]{transition:none}.steps li.now .dot,.chat[data-state="run"] .state::before{animation:none}
+  .btn,.yes,.tab,.steps li,.ask,.act,.thumb.build [data-s],.crew>*{transition:none}.steps li.now .dot,.chat[data-state="run"] .state::before{animation:none}
 }
 </style>
 <link rel="stylesheet" href="/site.css">
@@ -277,18 +305,41 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
 
 <section class="hero">
   <div class="htext">
-    <h1><span class="ln"><span>Get your company</span></span> <span class="ln"><span>ready for AI.</span></span></h1>
-    <p class="hsub">AI does the most in a company that’s ready for it. We get yours ready, then set it up with you.</p>
+    <h1><span class="ln"><span>Everything your</span></span> <span class="ln"><span>company knows,</span></span> <span class="ln"><span>one question away.</span></span></h1>
+    <p class="hsub">We make your projects, files, numbers and rules reachable from the chat your team already uses, for your people and for the assistants that do the work.</p>
     <p class="cta"><a class="btn hbtn" href="/start/">Check if you’re ready <span class="arr">→</span></a></p>
-    <p class="keepline">How you work written down, your tools shared, a clear yes on what goes out.</p>
   </div>
   <div class="zwrap" aria-hidden="true">
     <svg class="bigz" viewBox="40 0 166 166"><g class="zt"><rect x="56" y="14" width="134" height="44" fill="#0B1710" clip-path="url(#zt)"/></g><g class="zs"><path d="M190 14C195.4 96 150 140 56 148C102 128 147.2 88 190 14Z" fill="#0B1710"/></g><g class="zb"><rect x="56" y="104" width="134" height="44" fill="#0B1710" clip-path="url(#zb)"/></g><g class="eye"><circle cx="126" cy="36" r="11" fill="#F2EEE2"/><circle class="pupil" cx="126" cy="36" r="5" fill="#0B1710"/></g></svg>
   </div>
-  <a class="down mono" href="#how">See how it works ↓</a>
+  <a class="down mono" href="#built">See them at work ↓</a>
 </section>
 
 <main>
+<section class="built" id="built" aria-labelledby="builth">
+  <div class="lede">
+    <p class="eyebrow">Built on it so far</p>
+    <h2 id="builth">Ask any of them.</h2>
+    <p>Each one reaches its company’s projects, files and numbers from the team’s own chat. Pick one to see a message come in.</p>
+    <div class="crew" role="tablist" aria-label="Pick an assistant">
+      <button type="button" role="tab" data-k="0"><img src="/agents/jello.png" alt=""><b>Jello</b><small>By Jello</small></button>
+      <button type="button" role="tab" data-k="1"><img src="/agents/ops.svg" alt=""><b>Agency</b><small>Marketing</small></button>
+      <button type="button" role="tab" data-k="2"><img src="/agents/fnb.svg" alt=""><b>Restaurants</b><small>Food and drink</small></button>
+      <button type="button" role="tab" data-k="3"><img src="/agents/build.svg" alt=""><b>Construction</b><small>Next</small></button>
+      <a class="yours" href="/start/"><span aria-hidden="true">?</span><b>Yours</b><small>Check if you’re ready</small></a>
+    </div>
+  </div>
+  <div class="chat bchat" id="bchat" role="tabpanel" aria-live="polite">
+    <div class="chead"><img id="bpic" src="/agents/jello.png" alt=""><div><b id="bname"></b><span id="bwhere"></span></div><span class="state" id="bstate"></span></div>
+    <div class="cbody">
+      <div class="came"><span class="in" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 3h12v8H6l-4 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><small id="bwho"></small><q id="bsaid"></q></div>
+      <ol class="steps" id="bsteps"></ol>
+      <div class="ask todo" id="bask"><div class="act"><div><b id="bact"></b><span id="bactsub">Needs your yes</span></div><button type="button" class="yes" id="byes">Yes, send it</button></div></div>
+    </div>
+  </div>
+  <p class="bnote">Made-up messages. Nothing is sent.</p>
+</section>
+
 <section class="how" id="how">
   <div class="lede">
     <p class="eyebrow">How the hire works</p>
@@ -444,6 +495,53 @@ h2{font-size:clamp(32px,min(3.6vw,6.5vh),52px);font-weight:800;font-stretch:88%;
   function blink(){eye.classList.remove('blink');void eye.getBBox();eye.classList.add('blink');setTimeout(blink,3500+Math.random()*4000)}
   setTimeout(function(){eye.classList.add('ready')},1700);
   setTimeout(blink,2600);
+})();
+</script>
+<script>
+/* the assistants: one made-up message each, what it did, and the one thing it asks before doing */
+(function(){
+  var B=[
+    {name:'Jello',pic:'/agents/jello.png',where:'Runs By Jello · WhatsApp',who:'Nour · NYE team · 10:12',said:'Three more guests confirmed for New Year’s. Can you put them in rooms?',
+     did:['Found the three in the guest list','Matched them to rooms with free beds','Updated the rooming list'],act:'Send each guest their room details',yes:'Yes, send it',then:'Sent to all three'},
+    {name:'Agency',pic:'/agents/ops.svg',where:'A marketing company · Slack',who:'Lina · Rana launch · 9:42',said:'Rana wants the launch moved to the 12th, and a recap to their team by Thursday.',
+     did:['Moved the launch, and the four tasks after it','Drafted the recap from the call notes','Filed both on the project’s page'],act:'Send the recap to Rana’s team',yes:'Yes, send it',then:'Sent from Lina’s email'},
+    {name:'Restaurants',pic:'/agents/fnb.svg',where:'A food-and-drink group · Slack',who:'Hadi · Marina branch · 7:15',said:'The walk-in freezer at Marina is down. The seafood delivery lands at 11.',
+     did:['Booked a technician for 10:30','Checked the JBR branch has freezer space','Listed tonight’s dishes that need swaps'],act:'Send the 11:00 delivery to JBR',yes:'Yes, reroute it',then:'Supplier and both managers told'},
+    {name:'Construction',pic:'/agents/build.svg',where:'For construction companies · next',who:'Karim · Al Barsha villas · 14:05',said:'Client wants the kitchen window on villa 3 widened. Steel for block B is two days late.',
+     did:['Moved block B, and the three tasks after it','Asked the architect for a revised drawing','Priced the change from this quarter’s rates'],act:'Send the change order to the client',yes:'Yes, send it',then:'Sent for signature'}
+  ];
+  var tabs=[].slice.call(document.querySelectorAll('.crew [role="tab"]')),chat=document.getElementById('bchat');
+  if(!chat||tabs.length!==B.length)return;
+  var $=function(id){return document.getElementById(id)},still=matchMedia('(prefers-reduced-motion:reduce)').matches,timers=[],done={},cur=-1;
+  var TICK='<span class="dot" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  function state(k,t){chat.setAttribute('data-state',k);$('bstate').textContent=t}
+  function ask(b){
+    var a=$('bask');a.classList.remove('todo');
+    if(done[cur]){a.classList.add('ok');$('bactsub').textContent=b.then;$('byes').hidden=true;state('done','Done')}
+    else{a.classList.remove('ok');$('bactsub').textContent='Needs your yes';$('byes').hidden=false;$('byes').textContent=b.yes;state('ask','Needs your yes')}
+  }
+  function show(k,user){
+    timers.forEach(clearTimeout);timers=[];cur=k;var b=B[k];
+    tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===k?'true':'false');t.tabIndex=j===k?0:-1});
+    $('bpic').src=b.pic;$('bname').textContent=b.name;$('bwhere').textContent=b.where;$('bwho').textContent=b.who;$('bsaid').textContent=b.said;$('bact').textContent=b.act;
+    var ol=$('bsteps');ol.textContent='';
+    b.did.forEach(function(t){var li=document.createElement('li');li.className='done';li.innerHTML=TICK;li.appendChild(document.createElement('span')).textContent=t;ol.appendChild(li)});
+    var lis=[].slice.call(ol.children),a=$('bask');a.classList.add('todo');a.classList.remove('ok');$('byes').hidden=false;
+    if(user===null){state('run','Working');return}
+    if(still){lis.forEach(function(li){li.classList.add('on')});ask(b);return}
+    state('run','Working');var t=user?200:500;
+    lis.forEach(function(li){timers.push(setTimeout(function(){li.classList.add('on')},t));t+=420});
+    timers.push(setTimeout(function(){ask(b)},t+100));
+  }
+  tabs.forEach(function(t,j){
+    t.addEventListener('click',function(){show(j,true)});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();var n=(j+d+B.length)%B.length;show(n,true);tabs[n].focus()});
+  });
+  $('byes').addEventListener('click',function(){done[cur]=true;ask(B[cur])});
+  /* start when the section comes into view, so the first run is seen */
+  show(0,null);
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();if(cur===0)show(0,false)}},{threshold:.35});io.observe(chat)}
+  else show(0,false);
 })();
 </script>
 </body>
