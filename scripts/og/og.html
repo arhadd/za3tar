@@ -12,7 +12,8 @@ html,body{width:1200px;height:630px;overflow:hidden}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;position:relative}
 .logo{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:12px;font-stretch:78%;font-weight:700;font-size:30px;letter-spacing:-.01em}
 .logo img{width:34px;height:34px}
-h1{position:absolute;left:80px;top:160px;width:680px;font-size:78px;font-stretch:88%;font-weight:800;letter-spacing:-.04em;line-height:.95}
+h1 em{font-style:normal;font-family:var(--mono);font-weight:700;font-size:.9em;letter-spacing:-.045em;color:var(--green)}
+h1{position:absolute;left:80px;top:170px;width:620px;font-size:62px;font-stretch:88%;font-weight:800;letter-spacing:-.04em;line-height:.95}
 .mark{position:absolute;right:120px;top:175px;width:250px;height:250px}
 /* two of the tool cards from the first screen: one done, one waiting for a yes */
 .card{position:absolute;width:250px;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:center;padding:12px 14px;border:1px solid rgba(11,23,16,.18);border-radius:16px;background:#fff;box-shadow:0 16px 36px -18px rgba(11,23,16,.4);font-size:15px;line-height:1.25}
@@ -21,14 +22,14 @@ h1{position:absolute;left:80px;top:160px;width:680px;font-size:78px;font-stretch
 .card b{font-weight:700;font-stretch:92%;font-size:16px}
 .card .st{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;color:var(--ink-66)}
 .card .yes{color:var(--ink);font-weight:700;background:#C6DE3E;border-radius:999px;padding:2px 9px}
-.c1{right:300px;top:130px}
+.c1{right:250px;top:112px}
 .c2{right:48px;top:400px;width:282px;border-color:var(--ink);box-shadow:0 0 0 3px rgba(198,222,62,.6),0 18px 40px -16px rgba(11,23,16,.45)}
 .url{position:absolute;left:80px;bottom:64px;font-family:var(--mono);font-size:20px;letter-spacing:.08em;color:var(--ink-66)}
 </style>
 </head>
 <body>
 <div class="logo"><img src="../../site/brand/mark-mono.svg" alt="">za3tar</div>
-<h1>Organize your<br>company once.<br>Let the assistant<br>do the rest.</h1>
+<h1>We help you organize<br>your company, then<br>build <em>agents</em><br><em>that run it.</em></h1>
 <img class="mark" src="../../site/brand/mark-mono.svg" alt="">
 <div class="card c1"><svg viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="#1FA855"/><path d="M4 4.5h8v5.5H7.2L4.6 12V10H4z" fill="#fff"/></svg><small>WhatsApp · NYE group</small><b>3 guests confirmed</b><span class="st"><svg viewBox="0 0 12 12" width="12" height="12" style="grid-row:auto;width:12px;height:12px"><path d="M2 6.5l2.6 2.6L10 3.4" fill="none" stroke="#16844A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Put in rooms</span></div>
 <div class="card c2"><svg viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="#D5443B"/><rect x="3.6" y="5" width="8.8" height="6.2" rx=".8" fill="#fff"/><path d="M3.9 5.4L8 8.4l4.1-3" fill="none" stroke="#D5443B" stroke-width=".9"/></svg><small>Email · Client recap</small><b>Launch moves to the 12th</b><span class="st"><span class="yes">Needs your yes</span></span></div>
