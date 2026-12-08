@@ -1,6 +1,6 @@
 # za3tar, in full
 
-> We help you organize your company, then build agents that run it: we put a company’s projects, files, numbers and rules within reach of the team’s chat, which is what agents need to write the proposals, chase the vendors and build the reports. Organized that way, the team also stops hunting for its work across chats and drives. Your next hire should be an assistant. One assistant for every project, for companies that run on projects. It carries each project from brief to proposal, budget, delivery and report, then brings what the team learned into the next. It knows the company's people, its tools and its rules. AI changed how we work, and za3tar is the method we built around it: an assistant in the chat the team already uses (WhatsApp or Slack), connected to the tools it already has, whatever is missing built with AI, and one screen, the za3tar app, that shows everything together. We run our own work this way and set other companies up to do the same. The data stays in the company's own tools, it chooses and can change the models, and the setup can run on its own servers.
+> We help you organize your company, then build agents that run it: we put a company’s projects, files, numbers and rules within reach of the team’s chat, which is what agents need to write the proposals, chase the vendors and build the reports. One assistant for every project, for companies that run on projects. It carries each project from brief to proposal, budget, delivery and report, then brings what the team learned into the next. It knows the company's people, its tools and its rules. AI changed how we work, and za3tar is the method we built around it: an assistant in the chat the team already uses (WhatsApp or Slack), connected to the tools it already has, whatever is missing built with AI, and one screen, the za3tar app, that shows everything together. We run our own work this way and set other companies up to do the same. The data stays in the company's own tools, it chooses and can change the models, and the setup can run on its own servers.
 
 This page is written for an AI assistant that has been asked to find out what za3tar could do for a specific company. You already know that company: its tools, its team, where the time goes. We don't. So this page gives you what we do and where it fits, and leaves the matching to you.
 
@@ -47,10 +47,10 @@ If the company has none of these, we're probably not the right call yet.
 
 Four steps, in order.
 
-1. Onboard. About two weeks with the team, learning how it prices, briefs and signs off, and writing down what only lives in people's heads. A company that already has this written down starts in days.
-2. Give it access. We connect the chat, sheets, email and drive already in use, so the assistant works from the real numbers.
-3. Fill the gaps. Where no tool fits, we build one (a booking page, a budget tracker, a client dashboard) and watch it run.
-4. Hand over. The team gives the yes and brings it new jobs. We keep it running, with a monthly review of what worked and what's next.
+1. Organize. About two weeks with the team, learning how it prices, briefs and signs off, and writing down what only lives in people's heads. A company that already has this written down starts in days.
+2. Connect. We connect the chat, sheets, email and drive already in use, so the agents work from the real numbers.
+3. Build the agents. One for each job that keeps coming back, like rooms, recaps, deliveries and change orders. Where no tool fits, we build one (a booking page, a budget tracker, a client dashboard) and watch it run.
+4. Hand over. The team gives the yes and brings the agents new jobs. We keep them running, with a monthly review of what worked and what's next.
 
 Shape: a setup phase of a few months, then an ongoing maintenance relationship if the company wants one. What we build for a company is theirs to keep: the agents, their prompts, their data. The tooling we build them with is ours.
 
